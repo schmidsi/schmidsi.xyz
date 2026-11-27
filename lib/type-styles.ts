@@ -75,29 +75,55 @@ export interface TypeProp {
   label: string;
   css: string;
   unit?: string;
-  // A dropdown, otherwise a number field (with step) or free text
+  // A dropdown, otherwise a number field (with step and range) or free text
   options?: Option[];
   step?: number;
+  min?: number;
+  max?: number;
 }
 
 export const typeProps: TypeProp[] = [
   { key: 'font', label: 'Font', css: 'font-family', options: fonts },
-  { key: 'size', label: 'Size', css: 'font-size', unit: 'px', step: 1 },
+  {
+    key: 'size',
+    label: 'Size',
+    css: 'font-size',
+    unit: 'px',
+    step: 1,
+    min: 6,
+    max: 200,
+  },
   // A number, not a list: a variable font takes any weight in between
-  { key: 'weight', label: 'Weight', css: 'font-weight', step: 50 },
+  {
+    key: 'weight',
+    label: 'Weight',
+    css: 'font-weight',
+    step: 50,
+    min: 100,
+    max: 900,
+  },
   {
     key: 'style',
     label: 'Style',
     css: 'font-style',
     options: options('normal', 'italic'),
   },
-  { key: 'leading', label: 'Line height', css: 'line-height', step: 0.05 },
+  {
+    key: 'leading',
+    label: 'Line height',
+    css: 'line-height',
+    step: 0.05,
+    min: 0.5,
+    max: 3,
+  },
   {
     key: 'tracking',
     label: 'Letter spacing',
     css: 'letter-spacing',
     unit: 'em',
     step: 0.005,
+    min: -0.2,
+    max: 1,
   },
   {
     key: 'marginTop',
@@ -105,6 +131,8 @@ export const typeProps: TypeProp[] = [
     css: 'margin-top',
     unit: 'px',
     step: 2,
+    min: -200,
+    max: 400,
   },
   {
     key: 'marginBottom',
@@ -112,6 +140,8 @@ export const typeProps: TypeProp[] = [
     css: 'margin-bottom',
     unit: 'px',
     step: 2,
+    min: -200,
+    max: 400,
   },
   {
     key: 'transform',
@@ -125,6 +155,16 @@ export const typeProps: TypeProp[] = [
 // Style id -> prop key -> value, e.g. { heading: { size: '28' } }
 export type Overrides = Record<string, Record<string, string>>;
 
+// A number field only counts within its range. A size of 0 or -1, typed on
+// the way to another number or by accident, would wreck the page (and the
+// sidebar with it), so such a value is ignored until it makes sense.
+export function isValid(prop: TypeProp, value: string | undefined): boolean {
+  if (!value) return false;
+  if (!prop.step) return true;
+  const number = Number(value);
+  return number >= (prop.min ?? -Infinity) && number <= (prop.max ?? Infinity);
+}
+
 // The overrides as a stylesheet. This is what the sidebar injects into the
 // page, and what "Copy CSS" hands over to make a decision permanent.
 export function toCss(overrides: Overrides): string {
@@ -132,7 +172,7 @@ export function toCss(overrides: Overrides): string {
     .flatMap(({ id, selector }) => {
       const values = overrides[id] ?? {};
       const lines = typeProps
-        .filter((prop) => values[prop.key])
+        .filter((prop) => isValid(prop, values[prop.key]))
         .map((prop) => `  ${prop.css}: ${values[prop.key]}${prop.unit ?? ''};`);
       return lines.length ? [`${selector} {\n${lines.join('\n')}\n}`] : [];
     })

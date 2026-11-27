@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { toCss, typeProps, typeStyles } from '@/lib/type-styles';
+import { isValid, toCss, typeProps, typeStyles } from '@/lib/type-styles';
 import type { Overrides, TypeProp } from '@/lib/type-styles';
 
 // Dev-only sidebar to try fonts: every text style of the site (see
@@ -178,7 +178,9 @@ export function TypeSidebar() {
           <div className="-mx-1 flex-1 space-y-1 overflow-y-auto px-1">
             {typeStyles.map(({ id, label, selector }) => {
               const values = overrides[id] ?? {};
-              const changed = Object.values(values).filter(Boolean).length;
+              const changed = typeProps.filter((prop) =>
+                isValid(prop, values[prop.key]),
+              ).length;
               const onPage = document.querySelector(selector);
               return (
                 <details
@@ -203,9 +205,11 @@ export function TypeSidebar() {
                   >
                     {typeProps.map((prop) => {
                       const now = current(selector, prop);
+                      const value = values[prop.key];
                       const props = {
-                        // Grey: not set, the field shows what the page has
-                        className: `${field} ${values[prop.key] ? '' : 'text-neutral-500'}`,
+                        // Grey: not set, the field shows what the page has.
+                        // Red: out of range, ignored
+                        className: `${field} ${!value ? 'text-neutral-500' : isValid(prop, value) ? '' : 'border-red-500 text-red-400'}`,
                         value: values[prop.key] ?? '',
                         onChange: (event: { target: { value: string } }) =>
                           set(id, prop.key, event.target.value),
@@ -233,6 +237,13 @@ export function TypeSidebar() {
                               {...props}
                               type={prop.step ? 'number' : 'text'}
                               step={prop.step}
+                              min={prop.min}
+                              max={prop.max}
+                              title={
+                                prop.step
+                                  ? `${prop.min} to ${prop.max}`
+                                  : undefined
+                              }
                               placeholder={now}
                             />
                           )}
@@ -261,7 +272,8 @@ export function TypeSidebar() {
             <button
               type="button"
               className={button}
-              disabled={original || !css}
+              // Also clears ignored values, so not tied to the css
+              disabled={original || Object.keys(overrides).length === 0}
               onClick={() => setSlot(state.slot, {})}
             >
               Reset
