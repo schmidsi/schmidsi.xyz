@@ -42,3 +42,13 @@ test('every .t- class of a style is used by a component', () => {
     assert.match(source, new RegExp(`\\b${name.slice(1)}\\b`), name);
   }
 });
+
+test('toCss drops values outside the range of a field', () => {
+  assert.equal(
+    toCss({
+      base: { size: '-1', weight: '5000', leading: '0', tracking: 'abc' },
+      heading: { size: '0', marginTop: '-8' },
+    }),
+    ['.prose h2 {', '  margin-top: -8px;', '}'].join('\n'),
+  );
+});
