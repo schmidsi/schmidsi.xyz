@@ -73,6 +73,23 @@ a:hover {
   text-decoration-line: underline;
 }
 
+/* Equal padding does not center text: a line has more room below the
+   baseline (for descenders) than above the capitals. text-box cuts the line
+   down to exactly capital height, so the padding is what is seen. Browsers
+   without it keep the plain padding, about the same height. */
+.t-chip {
+  padding: 0.25rem;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .t-chip {
+    padding: 0.65rem 0.25rem;
+  }
+  .t-chip > a {
+    display: block;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 .t-eyebrow {
   font-size: 0.75rem;
   font-weight: 600;
