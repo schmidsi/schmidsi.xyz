@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Label, Wide } from '@/app/design/Label';
 import { HomeOgImage, OgImage } from '@/components/OgImage';
-import { formatDate, getPosts } from '@/lib/posts';
+import { getPosts } from '@/lib/posts';
 
 // The OG image layouts, with real posts: the newest one, the one with the
 // longest title and the one with the shortest, since the title length is
@@ -34,15 +34,13 @@ export default function OgDesignPage() {
         const props = {
           title: post.title,
           subtitle: post.description,
-          eyebrow: formatDate(post.date),
           zoom,
         };
         return (
           <div key={post.slug}>
-            <Label>{`${post.slug}: stack, bar, type`}</Label>
+            <Label>{`${post.slug}: stack, type`}</Label>
             <Wide>
               <OgImage {...props} layout="stack" />
-              <OgImage {...props} layout="bar" />
               <OgImage {...props} layout="type" />
             </Wide>
           </div>

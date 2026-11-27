@@ -25,24 +25,21 @@ export default function SlidesDesignPage() {
         · Story slides, 1080×1350, shown at phone size
       </p>
 
-      {stories.map(({ post, slides }) => {
-        const frame = { total: slides.length + 1, zoom };
-        return (
+      {stories.map(({ post, slides }) => (
           <div key={post.slug}>
             <Label>{post.slug}</Label>
             <Wide>
               {slides.map((slide, i) => (
-                <StorySlide key={i} slide={slide} page={i + 1} {...frame} />
+                <StorySlide key={i} slide={slide} cover={i === 0} zoom={zoom} />
               ))}
               <StoryEnd
                 title={post.title}
                 url={`ses.eth.limo/posts/${post.slug}`}
-                {...frame}
+                zoom={zoom}
               />
             </Wide>
           </div>
-        );
-      })}
+      ))}
     </div>
   );
 }

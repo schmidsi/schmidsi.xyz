@@ -60,11 +60,6 @@ export const typeStyles: TypeStyle[] = [
   { id: 'slide-hook', label: 'Slide: hook', selector: '.t-slide-hook' },
   { id: 'slide-kicker', label: 'Slide: kicker', selector: '.t-slide-kicker' },
   { id: 'slide-body', label: 'Slide: text', selector: '.t-slide-body' },
-  {
-    id: 'canvas-meta',
-    label: 'Picture: small print',
-    selector: '.t-canvas-meta',
-  },
 ];
 
 interface Option {

@@ -113,12 +113,6 @@ a:hover {
   font-size: 34px;
 }
 
-.t-canvas-meta {
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: --theme(--color-gray-500);
-}
 .t-og-title {
   font-size: 88px;
   font-weight: 700;

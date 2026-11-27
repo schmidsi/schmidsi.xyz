@@ -3,81 +3,39 @@ import { SiteName } from '@/components/SiteHeader';
 import { titleZoom } from '@/lib/story';
 
 // The link preview picture of a page: 1200x630, what X, LinkedIn, Telegram
-// and others show for a shared link. Mostly a title and a subtitle.
+// and others show for a shared link. A title and a subtitle, nothing else:
+// no date and no domain, the platforms print those next to the picture.
 //
 // Layouts:
 // - stack: wordmark on top, title and subtitle at the bottom
-// - bar:   like the spotlight box of the home page, a bar on the left
-// - type:  the title alone, as big as it gets
+// - type:  no wordmark, the title on top and as big as it gets
 
-export type OgLayout = 'stack' | 'bar' | 'type';
+export type OgLayout = 'stack' | 'type';
 
 interface Props {
   title: string;
   subtitle?: string;
-  // Small line above the title, e.g. "New post · November 26, 2026"
-  eyebrow?: string;
   layout?: OgLayout;
   zoom?: number;
 }
 
 const size = { width: 1200, height: 630 };
-const domain = 'ses.eth.limo';
 
-export function OgImage({
-  title,
-  subtitle,
-  eyebrow,
-  layout = 'stack',
-  zoom,
-}: Props) {
-  // Long titles shrink to fit, see titleZoom
-  const heading = (fits: number, max?: number) => (
-    <div className="t-og-title" style={{ zoom: titleZoom(title, fits, max) }}>
-      {title}
-    </div>
-  );
-
-  if (layout === 'bar') {
-    return (
-      <Canvas {...size} zoom={zoom} className="flex-row">
-        <div className="w-[24px] bg-gray-900" />
-        <div className="flex flex-1 flex-col justify-center px-[72px]">
-          {eyebrow && (
-            <div className="t-canvas-meta mb-[20px] tracking-wide uppercase">
-              {eyebrow}
-            </div>
-          )}
-          {heading(36)}
-          {subtitle && <div className="t-og-subtitle">{subtitle}</div>}
-        </div>
-        <div className="absolute right-[72px] bottom-[56px]">
-          <SiteName />
-        </div>
-      </Canvas>
-    );
-  }
-
-  if (layout === 'type') {
-    return (
-      <Canvas {...size} zoom={zoom} className="p-[72px]">
-        {heading(80, 2)}
-        <div className="mt-auto flex items-end justify-between gap-[48px]">
-          <div className="t-canvas-meta max-w-[760px]">{subtitle}</div>
-          <div className="t-canvas-meta">{domain}</div>
-        </div>
-      </Canvas>
-    );
-  }
-
+export function OgImage({ title, subtitle, layout = 'stack', zoom }: Props) {
+  const type = layout === 'type';
   return (
     <Canvas {...size} zoom={zoom} className="p-[72px]">
-      <div className="flex items-start justify-between">
-        <SiteName />
-        {eyebrow && <div className="t-canvas-meta">{eyebrow}</div>}
-      </div>
-      <div className="mt-auto">
-        {heading(42)}
+      {!type && <SiteName />}
+      <div className={type ? '' : 'mt-auto'}>
+        {/* Long titles shrink to fit, in "type" short ones also grow */}
+        <div
+          className="t-og-title"
+          style={{
+            zoom: type ? titleZoom(title, 80, 2) : titleZoom(title, 42),
+          }}
+        >
+          {title}
+        </div>
         {subtitle && <div className="t-og-subtitle">{subtitle}</div>}
       </div>
     </Canvas>

@@ -1,54 +1,35 @@
+import type { ReactNode } from 'react';
 import { Canvas } from '@/components/Canvas';
 import { SiteName } from '@/components/SiteHeader';
 import { titleZoom } from '@/lib/story';
 import type { StorySlide as Slide } from '@/lib/story';
 
 // One slide of a story (lib/story.ts): 1080x1350, the portrait format of an
-// Instagram carousel. The first slide is the cover with title and hook, the
-// others make one point each. StoryEnd closes with where to read the post.
+// Instagram carousel. The cover has the title and the hook, the others make
+// one point each, StoryEnd closes with where to read the post. No page
+// numbers and no swipe hint: the app shows both itself.
 
-const size = { width: 1080, height: 1350 };
-
-function Frame({
-  page,
-  total,
-  zoom,
-  footer,
-  children,
-}: {
-  page: number;
-  total: number;
-  zoom?: number;
-  footer?: string;
-  children: React.ReactNode;
-}) {
+function Frame({ zoom, children }: { zoom?: number; children: ReactNode }) {
   return (
-    <Canvas {...size} zoom={zoom} className="p-[88px]">
-      <div className="flex items-start justify-between">
-        <SiteName />
-        <div className="t-canvas-meta tabular-nums">
-          {page} / {total}
-        </div>
-      </div>
+    <Canvas width={1080} height={1350} zoom={zoom} className="p-[88px]">
+      <SiteName />
       <div className="my-auto">{children}</div>
-      <div className="t-canvas-meta text-right">{footer}</div>
     </Canvas>
   );
 }
 
-interface Props {
+export function StorySlide({
+  slide,
+  cover,
+  zoom,
+}: {
   slide: Slide;
-  page: number;
-  total: number;
+  cover?: boolean;
   zoom?: number;
-}
-
-export function StorySlide({ slide, page, ...frame }: Props) {
-  const text = slide.text.join(' ');
-
-  if (page === 1) {
+}) {
+  if (cover) {
     return (
-      <Frame page={page} {...frame} footer="Swipe →">
+      <Frame zoom={zoom}>
         <div
           className="t-slide-title"
           style={{ zoom: titleZoom(slide.heading ?? '', 34) }}
@@ -65,13 +46,9 @@ export function StorySlide({ slide, page, ...frame }: Props) {
   }
 
   return (
-    <Frame page={page} {...frame}>
-      {slide.heading && (
-        <div className="t-slide-kicker">
-          {slide.heading}
-        </div>
-      )}
-      <div style={{ zoom: titleZoom(text, 85) }}>
+    <Frame zoom={zoom}>
+      {slide.heading && <div className="t-slide-kicker">{slide.heading}</div>}
+      <div style={{ zoom: titleZoom(slide.text.join(' '), 85) }}>
         {slide.text.map((paragraph) => (
           <div key={paragraph} className="t-slide-body">
             {paragraph}
@@ -85,20 +62,16 @@ export function StorySlide({ slide, page, ...frame }: Props) {
 export function StoryEnd({
   title,
   url,
-  total,
   zoom,
 }: {
   title: string;
   // Without https://, as people would type it
   url: string;
-  total: number;
   zoom?: number;
 }) {
   return (
-    <Frame page={total} total={total} zoom={zoom}>
-      <div className="t-slide-kicker">
-        Read the full post
-      </div>
+    <Frame zoom={zoom}>
+      <div className="t-slide-kicker">Read the full post</div>
       <div className="t-slide-body" style={{ zoom: titleZoom(title, 60) }}>
         {title}
       </div>
