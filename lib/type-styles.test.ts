@@ -7,11 +7,12 @@ test('toCss writes one rule per style, with only the set properties', () => {
   assert.equal(
     toCss({
       'list-title': { size: '18', weight: '600', leading: '' },
-      base: { font: '"Routine TRIAL", sans-serif' },
+      base: { font: '"Routine TRIAL", sans-serif', xHeight: '0.5' },
     }),
     [
       'html, body {',
       '  font-family: "Routine TRIAL", sans-serif;',
+      '  font-size-adjust: 0.5;',
       '}',
       '',
       '.t-list-title {',
