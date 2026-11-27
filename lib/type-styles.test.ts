@@ -10,7 +10,7 @@ test('toCss writes one rule per style, with only the set properties', () => {
       base: { font: '"Routine TRIAL", sans-serif' },
     }),
     [
-      'body {',
+      'html, body {',
       '  font-family: "Routine TRIAL", sans-serif;',
       '}',
       '',
