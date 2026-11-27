@@ -131,7 +131,7 @@ export default async function TalkPage({ params }: Props) {
                   width={1257}
                   height={707}
                   loading="lazy"
-                  className="not-prose w-full border border-gray-200"
+                  className="not-prose w-full border border-neutral-200"
                 />
                 <figcaption className="not-prose t-meta mt-1">
                   Slide {i + 1} of {slides.length}

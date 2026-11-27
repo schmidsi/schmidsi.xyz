@@ -4,6 +4,35 @@
 @theme {
   --font-sans: var(--font-figtree);
   --font-mono: var(--font-roboto-mono);
+  /* The two colors of text. Ink for everything, secondary for the lines that
+     step back (dates, subtitles). Both neutral: no blue or brown tint. Greys
+     for boxes and lines come from Tailwind's neutral scale, never from its
+     gray or slate, which are tinted blue. */
+  --color-ink: #171717;
+  --color-secondary: #737373;
+}
+
+/* The typography plugin colors text in tinted greys, with body text lighter
+   than headings and code blocks on a dark background. Here everything is ink
+   on white. */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-kbd: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-pre-bg: --theme(--color-neutral-100);
+  --tw-prose-counters: var(--color-secondary);
+  --tw-prose-captions: var(--color-secondary);
+  --tw-prose-bullets: --theme(--color-neutral-300);
+  --tw-prose-hr: --theme(--color-neutral-200);
+  --tw-prose-quote-borders: --theme(--color-neutral-200);
+  --tw-prose-th-borders: --theme(--color-neutral-300);
+  --tw-prose-td-borders: --theme(--color-neutral-200);
 }
 
 /* Long identifiers in inline code (API names, paths, urls) have no break
@@ -22,7 +51,7 @@
    recognizable, hover brings the full weight back. Unlayered, so it also beats
    the typography plugin's text-decoration shorthand in prose. */
 a {
-  text-decoration-color: --theme(--color-gray-300);
+  text-decoration-color: --theme(--color-neutral-300);
 }
 a:hover {
   text-decoration-color: currentColor;
@@ -36,21 +65,21 @@ a:hover {
   font-size: 3.75rem;
   font-weight: 700;
   line-height: 0.8;
-  color: --theme(--color-gray-900);
+  color: var(--color-ink);
 }
 .t-site-title-small {
   font-size: 1.25rem;
 }
 
 .t-text {
-  color: --theme(--color-gray-700);
+  color: var(--color-ink);
 }
 
 .t-meta,
 .t-list-subtitle {
   font-size: 0.875rem;
   line-height: 1.45;
-  color: --theme(--color-gray-500);
+  color: var(--color-secondary);
 }
 
 /* A list entry is two lines, the gap above the title separates the entries */
@@ -60,7 +89,7 @@ a:hover {
   margin-top: 1.125rem;
   font-weight: 500;
   line-height: 1.375;
-  color: --theme(--color-gray-900);
+  color: var(--color-ink);
   text-decoration-line: underline;
 }
 .t-list-subtitle {
@@ -69,7 +98,7 @@ a:hover {
 }
 .t-list-subtitle a {
   font-weight: 500;
-  color: --theme(--color-gray-900);
+  color: var(--color-ink);
   text-decoration-line: underline;
 }
 
@@ -96,7 +125,7 @@ a:hover {
   line-height: 1.35;
   letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: --theme(--color-gray-500);
+  color: var(--color-secondary);
 }
 .t-spotlight-title {
   display: block;
@@ -104,7 +133,7 @@ a:hover {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.35;
-  color: --theme(--color-gray-900);
+  color: var(--color-ink);
 }
 
 /* Canvases: pictures with fixed pixel dimensions (OG images, story slides),
@@ -120,7 +149,7 @@ a:hover {
     flex-shrink: 0;
     overflow: hidden;
     background: white;
-    color: --theme(--color-gray-900);
+    color: var(--color-ink);
   }
 }
 .canvas .t-site-title {
@@ -138,7 +167,7 @@ a:hover {
   margin-top: 28px;
   font-size: 36px;
   line-height: 1.3;
-  color: --theme(--color-gray-500);
+  color: var(--color-secondary);
   text-wrap: balance;
 }
 .t-slide-title {
@@ -152,7 +181,7 @@ a:hover {
   margin-top: 48px;
   font-size: 52px;
   line-height: 1.25;
-  color: --theme(--color-gray-500);
+  color: var(--color-secondary);
   text-wrap: balance;
 }
 .t-slide-kicker {
@@ -161,7 +190,7 @@ a:hover {
   line-height: 1.3;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: --theme(--color-gray-500);
+  color: var(--color-secondary);
 }
 .t-slide-body {
   margin-top: 36px;

@@ -20,7 +20,7 @@ export function SocialLinks() {
       {socialLinks.map(({ label, href, hint }) => (
         <div
           key={label}
-          className="t-chip bg-slate-200 hover:bg-transparent border border-gray-200"
+          className="t-chip bg-neutral-200 hover:bg-transparent border border-neutral-200"
         >
           {/* No external link icon: a social profile obviously leaves the site */}
           {href.startsWith('mailto:') ? (
@@ -28,7 +28,7 @@ export function SocialLinks() {
           ) : (
             <a href={href} target="_blank" rel="noopener noreferrer">
               {label}
-              {hint && <span className="text-gray-500 text-xs"> {hint}</span>}
+              {hint && <span className="text-secondary text-xs"> {hint}</span>}
             </a>
           )}
         </div>

@@ -3,7 +3,7 @@
 export function Label({ children }: { children: string }) {
   return (
     <div
-      className="not-prose mt-12 mb-3 border-t border-dashed border-gray-300 pt-1 text-gray-400"
+      className="not-prose mt-12 mb-3 border-t border-dashed border-neutral-300 pt-1 text-neutral-400"
       style={{ font: '11px/1.5 ui-monospace, monospace' }}
     >
       {children}
@@ -17,7 +17,7 @@ export function Label({ children }: { children: string }) {
 export function Wide({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="flex flex-wrap gap-4 [&>*]:outline [&>*]:outline-gray-200"
+      className="flex flex-wrap gap-4 [&>*]:outline [&>*]:outline-neutral-200"
       style={{ width: 'calc(100vw - 4rem)' }}
     >
       {children}

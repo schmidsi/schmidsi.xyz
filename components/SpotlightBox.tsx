@@ -7,7 +7,7 @@ export function SpotlightBox({ spotlight }: { spotlight: Spotlight }) {
   return (
     <Link
       href={spotlight.href}
-      className="not-prose block bg-slate-100 p-5 hover:bg-slate-200"
+      className="not-prose block bg-neutral-100 p-5 hover:bg-neutral-200"
     >
       <span className="t-eyebrow">
         New {spotlight.kind.toLowerCase()} · {formatDate(spotlight.date)}
@@ -15,7 +15,7 @@ export function SpotlightBox({ spotlight }: { spotlight: Spotlight }) {
       <span className="t-spotlight-title">{spotlight.title}</span>
       <span className="t-text mt-2 block">
         {spotlight.description}{' '}
-        <span className="font-semibold text-gray-900 underline decoration-gray-300">
+        <span className="font-semibold text-ink underline decoration-neutral-300">
           {spotlight.kind === 'Post' ? 'Read' : 'Get the skill'}
         </span>
       </span>

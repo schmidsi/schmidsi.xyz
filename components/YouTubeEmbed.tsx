@@ -39,7 +39,7 @@ export function YouTubeEmbed({
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="not-prose group relative block aspect-video w-full cursor-pointer overflow-hidden bg-gray-900 text-white"
+      className="not-prose group relative block aspect-video w-full cursor-pointer overflow-hidden bg-ink text-white"
     >
       {poster && (
         // Plain img: the site is a static export without image optimization
@@ -58,7 +58,7 @@ export function YouTubeEmbed({
           <path d="M10 8l6 4-6 4z" fill="currentColor" />
         </svg>
         <span className="font-semibold">Play video</span>
-        <span className="text-sm text-gray-200">
+        <span className="text-sm text-neutral-200">
           Loads the player from YouTube when you click
         </span>
       </span>

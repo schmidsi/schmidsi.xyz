@@ -55,7 +55,7 @@ export default function RootLayout({
       className={`${figtree.variable} ${robotoMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans">
+      <body className="font-sans text-ink">
         <div className="max-w-2xl p-8">
           {children}
           <footer className="t-meta mt-16">
