@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Figtree, Roboto_Mono } from 'next/font/google';
 import Link from 'next/link';
 import { DevAnnotations } from '@/components/DevAnnotations';
+import { DevTypeSidebar } from '@/components/DevTypeSidebar';
 import './globals.css';
 
 const figtree = Figtree({
@@ -72,6 +73,7 @@ export default function RootLayout({
           </footer>
         </div>
         <DevAnnotations />
+        <DevTypeSidebar />
       </body>
     </html>
   );

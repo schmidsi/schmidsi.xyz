@@ -39,6 +39,13 @@ if grep -rqi agentation out; then
   missing=1
 fi
 
+# Same for the type sidebar (components/DevTypeSidebar.tsx), found by the name
+# of a trial font that only its font list mentions
+if grep -rq 'Funktional Grotesk' out; then
+  echo "check-pack: the dev-only type sidebar leaked into out/" >&2
+  missing=1
+fi
+
 if [ "$missing" -ne 0 ]; then
   exit 1
 fi

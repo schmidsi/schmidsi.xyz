@@ -1,0 +1,136 @@
+// The text styles of the site, like the styles of a word processor: every
+// piece of text is one of these. The dev sidebar (components/TypeSidebar.tsx)
+// edits them live, /design shows them all. Defaults live in app/globals.css
+// and in the typography plugin, an override here is only what was changed.
+//
+// Order matters: later styles win over earlier ones, as in a stylesheet.
+
+export interface TypeStyle {
+  id: string;
+  label: string;
+  // Where the style applies, a CSS selector
+  selector: string;
+}
+
+export const typeStyles: TypeStyle[] = [
+  { id: 'base', label: 'Base (everything)', selector: 'body' },
+  { id: 'site-title', label: 'Site title', selector: '.t-site-title' },
+  {
+    id: 'site-title-small',
+    label: 'Site title, subpages',
+    selector: '.t-site-title-small',
+  },
+  { id: 'page-title', label: 'Page title (h1)', selector: '.prose h1' },
+  { id: 'heading', label: 'Heading (h2)', selector: '.prose h2' },
+  { id: 'subheading', label: 'Subheading (h3)', selector: '.prose h3' },
+  { id: 'text', label: 'Text', selector: '.prose, .t-text' },
+  { id: 'meta', label: 'Meta line', selector: '.t-meta' },
+  { id: 'list-title', label: 'Link list: title', selector: '.t-list-title' },
+  {
+    id: 'list-subtitle',
+    label: 'Link list: subtitle',
+    selector: '.t-list-subtitle',
+  },
+  { id: 'eyebrow', label: 'Spotlight: eyebrow', selector: '.t-eyebrow' },
+  {
+    id: 'spotlight-title',
+    label: 'Spotlight: title',
+    selector: '.t-spotlight-title',
+  },
+  { id: 'chip', label: 'Chip', selector: '.t-chip' },
+  { id: 'code', label: 'Code', selector: '.prose code' },
+];
+
+interface Option {
+  label: string;
+  value: string;
+}
+const options = (...values: string[]): Option[] =>
+  values.map((value) => ({ label: value, value }));
+
+// The candidates. The trial fonts are not in the repo (license): they are
+// found by name among the fonts installed on this machine.
+export const fonts: Option[] = [
+  { label: 'Figtree', value: 'var(--font-figtree)' },
+  {
+    label: 'Funktional Grotesk',
+    value: '"Funktional Grotesk TRIAL", sans-serif',
+  },
+  { label: 'Overused Grotesk', value: '"Overused Grotesk", sans-serif' },
+  { label: 'Routine', value: '"Routine TRIAL", sans-serif' },
+  { label: 'Roboto Mono', value: 'var(--font-roboto-mono)' },
+  { label: 'System', value: 'system-ui, sans-serif' },
+];
+
+export interface TypeProp {
+  key: string;
+  label: string;
+  css: string;
+  unit?: string;
+  // A dropdown, otherwise a number field (with step) or free text
+  options?: Option[];
+  step?: number;
+}
+
+export const typeProps: TypeProp[] = [
+  { key: 'font', label: 'Font', css: 'font-family', options: fonts },
+  { key: 'size', label: 'Size', css: 'font-size', unit: 'px', step: 1 },
+  {
+    key: 'weight',
+    label: 'Weight',
+    css: 'font-weight',
+    options: options('300', '400', '500', '600', '700', '800', '900'),
+  },
+  {
+    key: 'style',
+    label: 'Style',
+    css: 'font-style',
+    options: options('normal', 'italic'),
+  },
+  { key: 'leading', label: 'Line height', css: 'line-height', step: 0.05 },
+  {
+    key: 'tracking',
+    label: 'Letter spacing',
+    css: 'letter-spacing',
+    unit: 'em',
+    step: 0.005,
+  },
+  {
+    key: 'marginTop',
+    label: 'Space above',
+    css: 'margin-top',
+    unit: 'px',
+    step: 2,
+  },
+  {
+    key: 'marginBottom',
+    label: 'Space below',
+    css: 'margin-bottom',
+    unit: 'px',
+    step: 2,
+  },
+  {
+    key: 'transform',
+    label: 'Case',
+    css: 'text-transform',
+    options: options('none', 'uppercase', 'lowercase'),
+  },
+  { key: 'color', label: 'Color', css: 'color' },
+];
+
+// Style id -> prop key -> value, e.g. { heading: { size: '28' } }
+export type Overrides = Record<string, Record<string, string>>;
+
+// The overrides as a stylesheet. This is what the sidebar injects into the
+// page, and what "Copy CSS" hands over to make a decision permanent.
+export function toCss(overrides: Overrides): string {
+  return typeStyles
+    .flatMap(({ id, selector }) => {
+      const values = overrides[id] ?? {};
+      const lines = typeProps
+        .filter((prop) => values[prop.key])
+        .map((prop) => `  ${prop.css}: ${values[prop.key]}${prop.unit ?? ''};`);
+      return lines.length ? [`${selector} {\n${lines.join('\n')}\n}`] : [];
+    })
+    .join('\n\n');
+}
