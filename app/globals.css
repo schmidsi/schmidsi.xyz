@@ -33,6 +33,9 @@
   --tw-prose-quote-borders: --theme(--color-neutral-200);
   --tw-prose-th-borders: --theme(--color-neutral-300);
   --tw-prose-td-borders: --theme(--color-neutral-200);
+  /* The plugin sets 65ch, which depends on the font: another font, another
+     column width, other line breaks. This is the same width for Figtree. */
+  max-width: 36.5rem;
 }
 
 /* Long identifiers in inline code (API names, paths, urls) have no break
