@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Canvas } from '@/components/Canvas';
+import { SLIDE_SIZE } from '@/lib/pictures';
 import { titleZoom } from '@/lib/story';
 import type { StorySlide as Slide } from '@/lib/story';
 
@@ -10,7 +11,7 @@ import type { StorySlide as Slide } from '@/lib/story';
 
 function Frame({ zoom, children }: { zoom?: number; children: ReactNode }) {
   return (
-    <Canvas width={1080} height={1350} zoom={zoom} className="p-[88px]">
+    <Canvas {...SLIDE_SIZE} zoom={zoom} className="p-[88px]">
       <div className="my-auto">{children}</div>
     </Canvas>
   );
@@ -75,5 +76,30 @@ export function StoryEnd({
       </div>
       <div className="t-slide-hook break-all">{url}</div>
     </Frame>
+  );
+}
+
+// Picture number `page` of a story, counting from 1: the cover, the slides,
+// and after the last one the closing slide
+export function StoryPicture({
+  post,
+  slides,
+  page,
+  zoom,
+}: {
+  post: { slug: string; title: string };
+  slides: Slide[];
+  page: number;
+  zoom?: number;
+}) {
+  const slide = slides[page - 1];
+  return slide ? (
+    <StorySlide slide={slide} cover={page === 1} zoom={zoom} />
+  ) : (
+    <StoryEnd
+      title={post.title}
+      url={`ses.eth.limo/posts/${post.slug}`}
+      zoom={zoom}
+    />
   );
 }

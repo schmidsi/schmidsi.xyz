@@ -11,6 +11,7 @@
     "build": "node scripts/generate-rss.ts && next build && node scripts/redirects.ts",
     "start": "next start",
     "post:new": "node scripts/post-new.ts",
+    "pictures": "node scripts/pictures.ts",
     "lint": "next lint",
     "deploy": "bash scripts/deploy.sh",
     "publish": "node scripts/publish.ts",

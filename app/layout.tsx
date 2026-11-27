@@ -3,6 +3,7 @@ import { Figtree, Roboto_Mono } from 'next/font/google';
 import Link from 'next/link';
 import { DevAnnotations } from '@/components/DevAnnotations';
 import { DevTypeSidebar } from '@/components/DevTypeSidebar';
+import { ogImage } from '@/lib/pictures';
 import './globals.css';
 
 const figtree = Figtree({
@@ -15,6 +16,9 @@ const robotoMono = Roboto_Mono({
   variable: '--font-roboto-mono',
 });
 
+// The picture for shared links, for every page that does not bring its own
+const image = ogImage('home');
+
 export const metadata: Metadata = {
   // Social cards need absolute image URLs, relative ones resolve against this
   metadataBase: new URL('https://ses.eth.limo'),
@@ -25,9 +29,10 @@ export const metadata: Metadata = {
     siteName: 'Simon Emanuel',
     title: 'Simon Emanuel',
     description: 'Personal website and blog - Blogosphere 2.0',
+    images: image,
   },
   twitter: {
-    card: 'summary',
+    card: image ? 'summary_large_image' : 'summary',
     site: '@schmidsi',
   },
   alternates: {

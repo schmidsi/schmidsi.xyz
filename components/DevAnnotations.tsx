@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 
 // Agentation toolbar: click an element, describe the change, and the annotation goes to
 // agentation-mcp on :4747 (see .mcp.json), where the agent reads it.
@@ -14,5 +15,7 @@ const Agentation =
     : null;
 
 export function DevAnnotations() {
-  return Agentation && <Agentation endpoint="http://localhost:4747" />;
+  // Not on the pages that get photographed (app/export)
+  const exporting = usePathname().startsWith('/export');
+  return Agentation && !exporting && <Agentation endpoint="http://localhost:4747" />;
 }

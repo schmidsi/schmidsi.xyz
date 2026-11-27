@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Label, Wide } from '@/app/design/Label';
-import { StoryEnd, StorySlide } from '@/components/StorySlide';
+import { StoryPicture } from '@/components/StorySlide';
 import { getPosts } from '@/lib/posts';
 import { getStory } from '@/lib/story';
 
@@ -29,14 +29,15 @@ export default function SlidesDesignPage() {
           <div key={post.slug}>
             <Label>{post.slug}</Label>
             <Wide>
-              {slides.map((slide, i) => (
-                <StorySlide key={i} slide={slide} cover={i === 0} zoom={zoom} />
+              {[...slides, null].map((_, i) => (
+                <StoryPicture
+                  key={i}
+                  post={post}
+                  slides={slides}
+                  page={i + 1}
+                  zoom={zoom}
+                />
               ))}
-              <StoryEnd
-                title={post.title}
-                url={`ses.eth.limo/posts/${post.slug}`}
-                zoom={zoom}
-              />
             </Wide>
           </div>
       ))}

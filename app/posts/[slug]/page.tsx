@@ -3,6 +3,7 @@ import { Notice } from '@/components/Notice';
 import { SiteHeader } from '@/components/SiteHeader';
 import { notFound } from 'next/navigation';
 import { getPost, getAllPostSlugs, formatDate } from '@/lib/posts';
+import { ogImage } from '@/lib/pictures';
 import { alternates } from '@/lib/site';
 import { compile, run } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props) {
   const post = await getPost(slug);
 
   if (!post) return {};
+  const image = post.image ?? ogImage(post.slug);
 
   return {
     title: post.title,
@@ -44,13 +46,13 @@ export async function generateMetadata({ params }: Props) {
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
-      images: post.image,
+      images: image,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: post.image,
+      images: image,
     },
   };
 }

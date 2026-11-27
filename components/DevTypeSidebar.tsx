@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 
 // Sidebar to try fonts and text styles live (components/TypeSidebar.tsx).
 // Dev only, like DevAnnotations: NODE_ENV is inlined at build time, so
@@ -15,5 +16,7 @@ const TypeSidebar =
     : null;
 
 export function DevTypeSidebar() {
-  return TypeSidebar && <TypeSidebar />;
+  // Not on the pages that get photographed (app/export)
+  const exporting = usePathname().startsWith('/export');
+  return TypeSidebar && !exporting && <TypeSidebar />;
 }

@@ -23,7 +23,7 @@ export default function OgDesignPage() {
 
       <Label>Home</Label>
       <Wide>
-        <HomeOgImage subtitle="Personal website and blog" zoom={zoom} />
+        <HomeOgImage zoom={zoom} />
       </Wide>
 
       <Label>Posts</Label>
