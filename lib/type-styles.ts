@@ -78,18 +78,8 @@ export const fonts: Option[] = [
     label: 'Funktional Grotesk',
     value: '"Funktional Grotesk TRIAL", sans-serif',
   },
-  { label: 'Overused Grotesk', value: '"Overused Grotesk", sans-serif' },
-  // The variable font, loaded from components/fonts by the sidebar. Its own
-  // name, so it does not mix with the installed static files.
-  {
-    label: 'Overused Grotesk (variable)',
-    value: '"Overused Grotesk VF", sans-serif',
-  },
   { label: 'Routine', value: '"Routine TRIAL", sans-serif' },
   { label: 'Avenir Next', value: '"Avenir Next", sans-serif' },
-  { label: 'Proxima Nova', value: '"Proxima Nova", sans-serif' },
-  // Open source and variable, with real italics. Loaded like Overused.
-  { label: 'Instrument Sans', value: '"Instrument Sans VF", sans-serif' },
   { label: 'Roboto Mono', value: 'var(--font-roboto-mono)' },
   { label: 'System', value: 'system-ui, sans-serif' },
 ];

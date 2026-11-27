@@ -20,40 +20,6 @@ import type { Overrides, TypeProp } from '@/lib/type-styles';
 
 const STORAGE_KEY = 'type-sidebar';
 
-// Open source (OFL, license next to the file), so unlike the trial fonts it
-// is in the repo. Referenced from here only: the sidebar is not part of the
-// production build, so neither is the file. Upstream ships it as .woff2, but
-// it is an uncompressed TTF: compress it before using it for real.
-const overusedVF = new URL(
-  './fonts/OverusedGrotesk-VF.ttf',
-  import.meta.url,
-).toString();
-// Also OFL. Weight 400 to 700 plus a width axis, and a real italic.
-const instrument = new URL(
-  './fonts/InstrumentSans-VF.ttf',
-  import.meta.url,
-).toString();
-const instrumentItalic = new URL(
-  './fonts/InstrumentSans-Italic-VF.ttf',
-  import.meta.url,
-).toString();
-const fontFaces = `@font-face {
-  font-family: "Overused Grotesk VF";
-  src: url("${overusedVF}");
-  font-weight: 200 900;
-}
-@font-face {
-  font-family: "Instrument Sans VF";
-  src: url("${instrument}");
-  font-weight: 400 700;
-}
-@font-face {
-  font-family: "Instrument Sans VF";
-  src: url("${instrumentItalic}");
-  font-weight: 400 700;
-  font-style: italic;
-}`;
-
 // Fonts that are picked up by name but not installed here: text in them
 // falls back, and is then as wide as in the fallback alone.
 function missingFonts(): Set<string> {
@@ -66,14 +32,13 @@ function missingFonts(): Set<string> {
     fonts
       .filter(({ value }) => {
         const family = value.match(/^"([^"]+)"/)?.[1];
-        // The VF families are loaded from the repo, not installed
-        if (!family || family.endsWith(' VF')) return false;
+        if (!family) return false;
         return width(`"${family}", monospace`) === width('monospace');
       })
       .map(({ value }) => value),
   );
 }
-const SLOTS = ['1', '2', '3', '4', '5', '6', '7'];
+const SLOTS = ['1', '2', '3', '4', '5'];
 
 interface State {
   open: boolean;
@@ -180,7 +145,6 @@ export function TypeSidebar() {
   return (
     <>
       <style>
-        {fontFaces}
         {css}
         {highlight &&
           `${highlight.selector} { outline: 1px dashed #f0f; outline-offset: 2px; }`}

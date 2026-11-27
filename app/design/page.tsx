@@ -151,14 +151,14 @@ export default function DesignPage() {
               <td>6</td>
             </tr>
             <tr>
-              <td>Overused Grotesk</td>
-              <td>Open source</td>
-              <td>9</td>
-            </tr>
-            <tr>
               <td>Routine</td>
               <td>Trial</td>
               <td>10</td>
+            </tr>
+            <tr>
+              <td>Avenir Next</td>
+              <td>System</td>
+              <td>6</td>
             </tr>
           </tbody>
         </table>

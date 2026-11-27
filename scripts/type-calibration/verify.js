@@ -7,7 +7,7 @@ async () => {
   await go('1');
   const ref = blocks.map(lines);
   const out = {};
-  for (const key of ['2', '3', '4', '5', '7']) {
+  for (const key of ['2', '3', '4']) {
     await go(key);
     const diff = blocks.map((el, i) => [el, lines(el), ref[i]]).filter(([, a, b]) => a !== b);
     out[key] = { blocks: blocks.length, different: diff.length, which: diff.slice(0, 8).map(([el, a, b]) => `${(el.className || el.tagName).toString().slice(0, 18)} | ${el.textContent.slice(0, 28)} | ${a} vs ${b}`) };

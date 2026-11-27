@@ -20,7 +20,7 @@ async () => {
   document.body.append(cal);
   const saved = JSON.parse(localStorage.getItem('type-sidebar')).slots;
   const out = {};
-  for (const key of ['2', '3', '4', '5', '7']) {
+  for (const key of ['2', '3', '4']) {
     await go(key);
     out[key] = {};
     for (const [id, [selector, els]] of Object.entries(styles)) {

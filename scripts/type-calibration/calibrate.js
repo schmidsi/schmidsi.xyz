@@ -41,7 +41,7 @@ async () => {
   // Styles where the width is matched with the size instead of the spacing: Routine titles, r and f collide when tightened
   const bySize = { 3: ['og-title', 'slide-title'] };
   const result = {};
-  for (const key of ['2', '3', '4', '5', '7']) {
+  for (const key of ['2', '3', '4']) {
     await go(key);
     const done = [];   // rules of the styles calibrated so far in this slot
     result[key] = {};

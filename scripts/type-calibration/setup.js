@@ -13,10 +13,7 @@
     {},
     W('"Funktional Grotesk TRIAL", sans-serif', '0.5', [400, 400, 500, 700, 700]),
     W('"Routine TRIAL", sans-serif', '0.5', [400, 500, 600, 700, 800]),
-    W('"Overused Grotesk VF", sans-serif', '0.5', [345, 415, 505, 605, 725]),
     W('"Avenir Next", sans-serif', '', [400, 500, 600, 600, 700]),
-    { base: { font: '"Proxima Nova", sans-serif', xHeight: '0.5' } },
-    W('"Instrument Sans VF", sans-serif', '0.5', [407, 468, 547, 634, 700]),
   ];
   localStorage.setItem('type-sidebar', JSON.stringify({ open: false, slot: 0, slots }));
   location.reload();
