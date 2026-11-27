@@ -49,7 +49,7 @@ export function HomeOgImage({
 }: Pick<Props, 'subtitle' | 'zoom'>) {
   return (
     <Canvas {...size} zoom={zoom} className="p-[72px]">
-      <div className="mt-auto" style={{ zoom: 5 }}>
+      <div className="mt-auto" style={{ zoom: 7.4 }}>
         <SiteName />
       </div>
       <div className="t-og-subtitle">{subtitle}</div>
