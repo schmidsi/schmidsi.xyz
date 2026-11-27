@@ -26,6 +26,14 @@ export const typeStyles: TypeStyle[] = [
   { id: 'heading', label: 'Heading (h2)', selector: '.prose h2' },
   { id: 'subheading', label: 'Subheading (h3)', selector: '.prose h3' },
   { id: 'text', label: 'Text', selector: '.prose, .t-text' },
+  // Links in running text and in the grey lines. Not the link list titles
+  // and the spotlight box, which are links as a whole with their own styles.
+  {
+    id: 'link',
+    label: 'Link',
+    selector: '.prose a:not(.not-prose, .t-list-title)',
+  },
+  { id: 'strong', label: 'Strong', selector: '.prose strong' },
   { id: 'meta', label: 'Meta line', selector: '.t-meta' },
   { id: 'list-title', label: 'Link list: title', selector: '.t-list-title' },
   {
@@ -92,6 +100,17 @@ export const typeProps: TypeProp[] = [
     step: 1,
     min: 6,
     max: 200,
+  },
+  // Height of a lowercase x as a share of the font size. Fonts differ in it,
+  // so the same size looks bigger or smaller. Setting one value for all makes
+  // them optically the same size without touching the layout.
+  {
+    key: 'xHeight',
+    label: 'x-height',
+    css: 'font-size-adjust',
+    step: 0.01,
+    min: 0.3,
+    max: 0.8,
   },
   // A number, not a list: a variable font takes any weight in between
   {

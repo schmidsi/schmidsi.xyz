@@ -146,6 +146,7 @@ export function TypeSidebar() {
             zoom: 16 / parseFloat(getComputedStyle(document.documentElement).fontSize),
             font: '0.75rem/1.5 system-ui, sans-serif',
             letterSpacing: 'normal',
+            fontSizeAdjust: 'none',
             textTransform: 'none',
           }}
         >
