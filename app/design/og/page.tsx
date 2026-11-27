@@ -28,11 +28,6 @@ export default function OgDesignPage() {
       <Label>Home</Label>
       <Wide>
         <HomeOgImage subtitle="Personal website and blog" zoom={zoom} />
-        <HomeOgImage
-          subtitle="Personal website and blog"
-          theme="dark"
-          zoom={zoom}
-        />
       </Wide>
 
       {samples.map((post) => {
@@ -44,13 +39,11 @@ export default function OgDesignPage() {
         };
         return (
           <div key={post.slug}>
-            <Label>{`${post.slug}: stack, stack dark, bar, type, type dark`}</Label>
+            <Label>{`${post.slug}: stack, bar, type`}</Label>
             <Wide>
               <OgImage {...props} layout="stack" />
-              <OgImage {...props} layout="stack" theme="dark" />
-              <OgImage {...props} layout="bar" theme="slate" />
+              <OgImage {...props} layout="bar" />
               <OgImage {...props} layout="type" />
-              <OgImage {...props} layout="type" theme="dark" />
             </Wide>
           </div>
         );

@@ -1,5 +1,4 @@
 import { Canvas } from '@/components/Canvas';
-import type { CanvasTheme } from '@/components/Canvas';
 import { SiteName } from '@/components/SiteHeader';
 import { titleZoom } from '@/lib/story';
 
@@ -19,7 +18,6 @@ interface Props {
   // Small line above the title, e.g. "New post · November 26, 2026"
   eyebrow?: string;
   layout?: OgLayout;
-  theme?: CanvasTheme;
   zoom?: number;
 }
 
@@ -31,7 +29,6 @@ export function OgImage({
   subtitle,
   eyebrow,
   layout = 'stack',
-  theme,
   zoom,
 }: Props) {
   // Long titles shrink to fit, see titleZoom
@@ -43,8 +40,8 @@ export function OgImage({
 
   if (layout === 'bar') {
     return (
-      <Canvas {...size} theme={theme} zoom={zoom} className="flex-row">
-        <div className="w-[24px] bg-(--canvas-fg)" />
+      <Canvas {...size} zoom={zoom} className="flex-row">
+        <div className="w-[24px] bg-gray-900" />
         <div className="flex flex-1 flex-col justify-center px-[72px]">
           {eyebrow && (
             <div className="t-canvas-meta mb-[20px] tracking-wide uppercase">
@@ -63,7 +60,7 @@ export function OgImage({
 
   if (layout === 'type') {
     return (
-      <Canvas {...size} theme={theme} zoom={zoom} className="p-[72px]">
+      <Canvas {...size} zoom={zoom} className="p-[72px]">
         {heading(80, 2)}
         <div className="mt-auto flex items-end justify-between gap-[48px]">
           <div className="t-canvas-meta max-w-[760px]">{subtitle}</div>
@@ -74,7 +71,7 @@ export function OgImage({
   }
 
   return (
-    <Canvas {...size} theme={theme} zoom={zoom} className="p-[72px]">
+    <Canvas {...size} zoom={zoom} className="p-[72px]">
       <div className="flex items-start justify-between">
         <SiteName />
         {eyebrow && <div className="t-canvas-meta">{eyebrow}</div>}
@@ -90,11 +87,10 @@ export function OgImage({
 // The home page has no title: the wordmark is the picture
 export function HomeOgImage({
   subtitle,
-  theme,
   zoom,
-}: Pick<Props, 'subtitle' | 'theme' | 'zoom'>) {
+}: Pick<Props, 'subtitle' | 'zoom'>) {
   return (
-    <Canvas {...size} theme={theme} zoom={zoom} className="p-[72px]">
+    <Canvas {...size} zoom={zoom} className="p-[72px]">
       <div className="mt-auto" style={{ zoom: 5 }}>
         <SiteName />
       </div>

@@ -1,5 +1,4 @@
 import { Canvas } from '@/components/Canvas';
-import type { CanvasTheme } from '@/components/Canvas';
 import { SiteName } from '@/components/SiteHeader';
 import { titleZoom } from '@/lib/story';
 import type { StorySlide as Slide } from '@/lib/story';
@@ -13,20 +12,18 @@ const size = { width: 1080, height: 1350 };
 function Frame({
   page,
   total,
-  theme,
   zoom,
   footer,
   children,
 }: {
   page: number;
   total: number;
-  theme?: CanvasTheme;
   zoom?: number;
   footer?: string;
   children: React.ReactNode;
 }) {
   return (
-    <Canvas {...size} theme={theme} zoom={zoom} className="p-[88px]">
+    <Canvas {...size} zoom={zoom} className="p-[88px]">
       <div className="flex items-start justify-between">
         <SiteName />
         <div className="t-canvas-meta tabular-nums">
@@ -43,7 +40,6 @@ interface Props {
   slide: Slide;
   page: number;
   total: number;
-  theme?: CanvasTheme;
   zoom?: number;
 }
 
@@ -90,18 +86,16 @@ export function StoryEnd({
   title,
   url,
   total,
-  theme,
   zoom,
 }: {
   title: string;
   // Without https://, as people would type it
   url: string;
   total: number;
-  theme?: CanvasTheme;
   zoom?: number;
 }) {
   return (
-    <Frame page={total} total={total} theme={theme} zoom={zoom}>
+    <Frame page={total} total={total} zoom={zoom}>
       <div className="t-slide-kicker">
         Read the full post
       </div>
