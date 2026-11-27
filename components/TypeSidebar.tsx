@@ -13,6 +13,20 @@ import type { Overrides, TypeProp } from '@/lib/type-styles';
 // Slot 0 is the site as it is, slots 1 to 3 are variants to flip between.
 
 const STORAGE_KEY = 'type-sidebar';
+
+// Open source (OFL, license next to the file), so unlike the trial fonts it
+// is in the repo. Referenced from here only: the sidebar is not part of the
+// production build, so neither is the file. Upstream ships it as .woff2, but
+// it is an uncompressed TTF: compress it before using it for real.
+const overusedVF = new URL(
+  './fonts/OverusedGrotesk-VF.ttf',
+  import.meta.url,
+).toString();
+const fontFaces = `@font-face {
+  font-family: "Overused Grotesk VF";
+  src: url("${overusedVF}");
+  font-weight: 200 900;
+}`;
 const SLOTS = ['Original', '1', '2', '3'];
 
 interface State {
@@ -106,6 +120,7 @@ export function TypeSidebar() {
   return (
     <>
       <style>
+        {fontFaces}
         {css}
         {highlight &&
           `${highlight.selector} { outline: 1px dashed #f0f; outline-offset: 2px; }`}

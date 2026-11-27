@@ -57,6 +57,12 @@ export const fonts: Option[] = [
     value: '"Funktional Grotesk TRIAL", sans-serif',
   },
   { label: 'Overused Grotesk', value: '"Overused Grotesk", sans-serif' },
+  // The variable font, loaded from components/fonts by the sidebar. Its own
+  // name, so it does not mix with the installed static files.
+  {
+    label: 'Overused Grotesk (variable)',
+    value: '"Overused Grotesk VF", sans-serif',
+  },
   { label: 'Routine', value: '"Routine TRIAL", sans-serif' },
   { label: 'Roboto Mono', value: 'var(--font-roboto-mono)' },
   { label: 'System', value: 'system-ui, sans-serif' },
@@ -75,12 +81,8 @@ export interface TypeProp {
 export const typeProps: TypeProp[] = [
   { key: 'font', label: 'Font', css: 'font-family', options: fonts },
   { key: 'size', label: 'Size', css: 'font-size', unit: 'px', step: 1 },
-  {
-    key: 'weight',
-    label: 'Weight',
-    css: 'font-weight',
-    options: options('300', '400', '500', '600', '700', '800', '900'),
-  },
+  // A number, not a list: a variable font takes any weight in between
+  { key: 'weight', label: 'Weight', css: 'font-weight', step: 50 },
   {
     key: 'style',
     label: 'Style',
