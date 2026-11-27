@@ -9,11 +9,21 @@
       'page-title': w(w8),
     };
   };
+  // Slot 4, Avenir Next, is the reference and stays as it is, except that the
+  // page title is Bold like the other titles: at the site's 800 it would be
+  // Heavy, far thicker than any bold of the others.
+  //
+  // No x-height matching: Avenir has a small lowercase, and fonts scaled down
+  // to it end up 10% narrower than Avenir. At the same font size the capitals
+  // are about as tall and the text about as wide in all of them.
   const slots = [
     {},
-    W('"Funktional Grotesk TRIAL", sans-serif', '0.5', [400, 400, 500, 700, 700]),
-    W('"Routine TRIAL", sans-serif', '0.5', [400, 500, 600, 700, 800]),
-    W('"Avenir Next", sans-serif', '', [400, 500, 600, 600, 700]),
+    // Funktional is the narrowest: 5% larger (its own x-height is 0.492) it is
+    // as wide as it gets without spacing it out, with capitals like Avenir's
+    W('"Funktional Grotesk TRIAL", sans-serif', '0.517', [300, 400, 600, 700, 700]),
+    W('"Routine TRIAL", sans-serif', '', [300, 400, 600, 800, 800]),
+    W('"Avenir Next", sans-serif', '', [400, 500, 600, 700, 700]),
+    W('var(--font-figtree)', '', [340, 500, 640, 842, 842]),
   ];
   localStorage.setItem('type-sidebar', JSON.stringify({ open: false, slot: 0, slots }));
   location.reload();

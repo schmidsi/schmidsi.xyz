@@ -1,4 +1,7 @@
 async () => {
+  // Key of the slot everything is matched to, and of the slots to match
+  const REF = '4';
+  const OTHERS = ['2', '3', '5'];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const leaf = (el) => el.children.length === 0;
   const all = (sel, filter = () => true) => [...document.querySelectorAll(sel)].filter(filter).filter((el) => el.textContent.trim());
@@ -36,12 +39,12 @@ async () => {
   document.body.append(cal);
   const go = async (key) => { window.dispatchEvent(new KeyboardEvent('keydown', { key })); await sleep(500); await document.fonts.ready; await sleep(300); };
 
-  await go('1');
+  await go(REF);
   const ref = Object.fromEntries(Object.entries(samples).map(([id, [, el]]) => [id, nat(el)]));
   // Styles where the width is matched with the size instead of the spacing: Routine titles, r and f collide when tightened
   const bySize = { 3: ['og-title', 'slide-title'] };
   const result = {};
-  for (const key of ['2', '3', '4']) {
+  for (const key of OTHERS) {
     await go(key);
     const done = [];   // rules of the styles calibrated so far in this slot
     result[key] = {};
@@ -51,7 +54,7 @@ async () => {
       const rule = (decl) => `${selector} { ${decl} }`;
       const widthWith = (decl) => { cal.textContent = [...done, rule(decl)].join('\n'); return nat(el); };
       if (bySize[key]?.includes(id)) {
-        const a0 = 0.5, a1 = 0.48;
+        const a0 = 0.515, a1 = 0.49; // around Routine's own x-height
         const w0 = widthWith(`letter-spacing: 0em !important; font-size-adjust: ${a0} !important`);
         const w1 = widthWith(`letter-spacing: 0em !important; font-size-adjust: ${a1} !important`);
         const a = a0 + (ref[id] - w0) * (a1 - a0) / (w1 - w0);
@@ -70,6 +73,14 @@ async () => {
     cal.textContent = '';
   }
   cal.remove();
-  await go('1');
+  // Save into the sidebar's slots and reload, so the page shows the result
+  const state = JSON.parse(localStorage.getItem('type-sidebar'));
+  for (const [key, styles] of Object.entries(result)) {
+    for (const [id, { tracking, xHeight }] of Object.entries(styles)) {
+      state.slots[key - 1][id] = { ...state.slots[key - 1][id], tracking, ...(xHeight && { xHeight }) };
+    }
+  }
+  localStorage.setItem('type-sidebar', JSON.stringify(state));
+  setTimeout(() => location.reload(), 100);
   return result;
 }

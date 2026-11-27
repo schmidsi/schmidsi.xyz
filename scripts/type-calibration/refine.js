@@ -1,4 +1,7 @@
 async () => {
+  // Key of the slot everything is matched to, and of the slots to match
+  const REF = '4';
+  const OTHERS = ['2', '3', '5'];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const go = async (key) => { window.dispatchEvent(new KeyboardEvent('keydown', { key })); await sleep(500); await document.fonts.ready; await sleep(300); };
   const lines = (el) => { const range = document.createRange(); const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const tops = []; let node; let count = 0; let last = null; while ((node = walker.nextNode())) { for (let i = 0; i < node.length; i++) { range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getClientRects()[0]; if (!r || !node.data[i].trim()) continue; const top = Math.round(r.top); if (last === null || Math.abs(top - last) > r.height / 2) { tops.push(count); last = top; } count++; } } return tops.join(','); };
@@ -14,13 +17,13 @@ async () => {
     'list-title': ['.t-list-title', [...document.querySelectorAll('.t-list-title')]],
     'list-subtitle': ['.t-list-subtitle', [...document.querySelectorAll('.t-list-subtitle')]],
   };
-  await go('1');
+  await go(REF);
   const ref = Object.fromEntries(Object.entries(styles).map(([id, [, els]]) => [id, els.map(lines)]));
   const cal = document.createElement('style');
   document.body.append(cal);
   const saved = JSON.parse(localStorage.getItem('type-sidebar')).slots;
   const out = {};
-  for (const key of ['2', '3', '4']) {
+  for (const key of OTHERS) {
     await go(key);
     out[key] = {};
     for (const [id, [selector, els]] of Object.entries(styles)) {
@@ -41,6 +44,13 @@ async () => {
     }
   }
   cal.remove();
-  await go('1');
+  const state = JSON.parse(localStorage.getItem('type-sidebar'));
+  for (const [key, styles] of Object.entries(out)) {
+    for (const [id, { to }] of Object.entries(styles)) {
+      if (to !== null) state.slots[key - 1][id] = { ...state.slots[key - 1][id], tracking: String(to) };
+    }
+  }
+  localStorage.setItem('type-sidebar', JSON.stringify(state));
+  setTimeout(() => location.reload(), 100);
   return out;
 }
