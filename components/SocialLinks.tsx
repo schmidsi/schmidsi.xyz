@@ -11,6 +11,7 @@ const socialLinks = [
   { label: 'Substack', href: 'https://schmidsi.substack.com' },
   { label: 'YouTube', href: 'https://www.youtube.com/@schmid_si' },
   { label: 'Instagram', href: 'https://www.instagram.com/simonkwe/' },
+  { label: 'ENS', href: 'https://app.ens.domains/ses.eth', hint: 'ses.eth' },
 ];
 
 export function SocialLinks() {
