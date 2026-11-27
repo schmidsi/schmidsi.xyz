@@ -53,8 +53,13 @@ function load(): State {
   } catch {
     // Nothing saved yet
   }
-  // Saved by a version with fewer slots: the new ones start empty
-  return { ...state, slots: SLOTS.map((_, i) => state.slots[i] ?? {}) };
+  // Saved by a version with another number of slots: new ones start empty,
+  // and a selected slot that is gone falls back to the original
+  return {
+    ...state,
+    slot: state.slot < SLOTS.length ? state.slot : 0,
+    slots: SLOTS.map((_, i) => state.slots[i] ?? {}),
+  };
 }
 
 const round = (n: number) => String(Math.round(n * 1000) / 1000);
