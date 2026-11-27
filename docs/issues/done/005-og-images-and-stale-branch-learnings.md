@@ -1,7 +1,14 @@
 # Issue 005: Open Graph Images, and Learnings From Stale Branches
 
-**Status:** Open
+**Status:** Done
 **Created:** 2026-10-20
+**Closed:** 2026-11-28
+
+**Resolution:** OG images exist, but not as planned below. They are HTML pages photographed
+by a headless Chrome (`pnpm pictures`, `scripts/pictures.ts`), written to `public/images/og/`
+and committed. Reason: the pictures are typography heavy and must use the site's fonts and
+text styles, which Satori cannot do (CSS subset, no variable fonts). The learnings below still
+hold, the plan at the end was not followed.
 
 Five side branches were reviewed and deleted on 2026-10-20. None were merged. This issue keeps
 what was worth learning from them, and plans the one feature still worth building: Open Graph
