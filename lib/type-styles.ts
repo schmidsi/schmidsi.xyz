@@ -69,8 +69,9 @@ interface Option {
 const options = (...values: string[]): Option[] =>
   values.map((value) => ({ label: value, value }));
 
-// The candidates. The trial fonts are not in the repo (license): they are
-// found by name among the fonts installed on this machine.
+// The candidates. The trial and commercial fonts are not in the repo
+// (license): they are found by name among the fonts installed on this
+// machine, the sidebar marks the ones that are missing.
 export const fonts: Option[] = [
   { label: 'Figtree', value: 'var(--font-figtree)' },
   {
@@ -85,6 +86,10 @@ export const fonts: Option[] = [
     value: '"Overused Grotesk VF", sans-serif',
   },
   { label: 'Routine', value: '"Routine TRIAL", sans-serif' },
+  { label: 'Avenir Next', value: '"Avenir Next", sans-serif' },
+  { label: 'Proxima Nova', value: '"Proxima Nova", sans-serif' },
+  // Open source and variable, with real italics. Loaded like Overused.
+  { label: 'Instrument Sans', value: '"Instrument Sans VF", sans-serif' },
   { label: 'Roboto Mono', value: 'var(--font-roboto-mono)' },
   { label: 'System', value: 'system-ui, sans-serif' },
 ];

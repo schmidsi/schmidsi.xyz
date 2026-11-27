@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { isValid, toCss, typeProps, typeStyles } from '@/lib/type-styles';
+import {
+  fonts,
+  isValid,
+  toCss,
+  typeProps,
+  typeStyles,
+} from '@/lib/type-styles';
 import type { Overrides, TypeProp } from '@/lib/type-styles';
 
 // Dev-only sidebar to try fonts: every text style of the site (see
@@ -10,7 +16,7 @@ import type { Overrides, TypeProp } from '@/lib/type-styles';
 // changes are a stylesheet injected into the page, nothing is written to
 // disk: "Copy CSS" hands the result over.
 //
-// Slot 0 is the site as it is, slots 1 to 3 are variants to flip between.
+// Slot 1 is the site as it is, the others are variants to flip between.
 
 const STORAGE_KEY = 'type-sidebar';
 
@@ -22,12 +28,52 @@ const overusedVF = new URL(
   './fonts/OverusedGrotesk-VF.ttf',
   import.meta.url,
 ).toString();
+// Also OFL. Weight 400 to 700 plus a width axis, and a real italic.
+const instrument = new URL(
+  './fonts/InstrumentSans-VF.ttf',
+  import.meta.url,
+).toString();
+const instrumentItalic = new URL(
+  './fonts/InstrumentSans-Italic-VF.ttf',
+  import.meta.url,
+).toString();
 const fontFaces = `@font-face {
   font-family: "Overused Grotesk VF";
   src: url("${overusedVF}");
   font-weight: 200 900;
+}
+@font-face {
+  font-family: "Instrument Sans VF";
+  src: url("${instrument}");
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Instrument Sans VF";
+  src: url("${instrumentItalic}");
+  font-weight: 400 700;
+  font-style: italic;
 }`;
-const SLOTS = ['Original', '1', '2', '3'];
+
+// Fonts that are picked up by name but not installed here: text in them
+// falls back, and is then as wide as in the fallback alone.
+function missingFonts(): Set<string> {
+  const context = document.createElement('canvas').getContext('2d')!;
+  const width = (font: string) => {
+    context.font = `72px ${font}`;
+    return context.measureText('Hamburgefonstiv').width;
+  };
+  return new Set(
+    fonts
+      .filter(({ value }) => {
+        const family = value.match(/^"([^"]+)"/)?.[1];
+        // The VF families are loaded from the repo, not installed
+        if (!family || family.endsWith(' VF')) return false;
+        return width(`"${family}", monospace`) === width('monospace');
+      })
+      .map(({ value }) => value),
+  );
+}
+const SLOTS = ['1', '2', '3', '4', '5', '6', '7'];
 
 interface State {
   open: boolean;
@@ -36,12 +82,14 @@ interface State {
 }
 
 function load(): State {
-  const state = { open: false, slot: 1, slots: SLOTS.map(() => ({})) };
+  const state = { open: false, slot: 1, slots: [] as Overrides[] };
   try {
-    return { ...state, ...JSON.parse(localStorage.getItem(STORAGE_KEY)!) };
+    Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY)!));
   } catch {
-    return state;
+    // Nothing saved yet
   }
+  // Saved by a version with fewer slots: the new ones start empty
+  return { ...state, slots: SLOTS.map((_, i) => state.slots[i] ?? {}) };
 }
 
 const round = (n: number) => String(Math.round(n * 1000) / 1000);
@@ -75,6 +123,7 @@ export function TypeSidebar() {
   const [hovered, setHovered] = useState<string>();
   const [copied, setCopied] = useState(false);
   const [, refresh] = useState(0);
+  const [missing] = useState(missingFonts);
   const overrides = state.slots[state.slot];
   const original = state.slot === 0;
 
@@ -97,8 +146,8 @@ export function TypeSidebar() {
   // one render behind a change or a navigation. Render once more.
   useEffect(() => refresh((n) => n + 1), [state, pathname]);
 
-  // f toggles the sidebar, 0 to 3 switch the slot: comparing works best with
-  // the eyes on the text, not on the sidebar.
+  // f toggles the sidebar, the number keys switch the slot: comparing works
+  // best with the eyes on the text, not on the sidebar.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const typing = (event.target as Element).closest?.(
@@ -106,8 +155,8 @@ export function TypeSidebar() {
       );
       if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === 'f') setState((s) => ({ ...s, open: !s.open }));
-      if (/^[0-3]$/.test(event.key)) {
-        setState((s) => ({ ...s, slot: +event.key }));
+      if (+event.key >= 1 && +event.key <= SLOTS.length) {
+        setState((s) => ({ ...s, slot: +event.key - 1 }));
       }
     };
     window.addEventListener('keydown', onKey);
@@ -178,13 +227,20 @@ export function TypeSidebar() {
               <button
                 key={label}
                 type="button"
-                title={`Key ${slot}`}
+                title={`Key ${label}`}
                 onClick={() => setState({ ...state, slot })}
                 className={`${button} flex-1 ${slot === state.slot ? 'bg-white text-neutral-900 hover:bg-white' : ''}`}
               >
                 {label}
               </button>
             ))}
+          </div>
+
+          <div className="text-neutral-400">
+            {original
+              ? 'Original: the site as it is'
+              : (fonts.find((font) => font.value === overrides.base?.font)
+                  ?.label ?? 'No base font set')}
           </div>
 
           <div className="-mx-1 flex-1 space-y-1 overflow-y-auto px-1">
@@ -241,6 +297,8 @@ export function TypeSidebar() {
                               {prop.options.map((option) => (
                                 <option key={option.value} value={option.value}>
                                   {option.label}
+                                  {missing.has(option.value) &&
+                                    ' (not installed)'}
                                 </option>
                               ))}
                             </select>
@@ -290,21 +348,22 @@ export function TypeSidebar() {
             >
               Reset
             </button>
-            <span className="ml-auto text-neutral-400">Copy to</span>
-            {SLOTS.map(
-              (label, slot) =>
-                slot > 0 &&
-                slot !== state.slot && (
-                  <button
-                    key={label}
-                    type="button"
-                    className={button}
-                    onClick={() => setSlot(slot, overrides)}
-                  >
-                    {label}
-                  </button>
-                ),
-            )}
+            <select
+              className={`${field} ml-auto w-auto`}
+              value=""
+              onChange={(event) => setSlot(+event.target.value, overrides)}
+            >
+              <option value="">Copy to slot</option>
+              {SLOTS.map(
+                (label, slot) =>
+                  slot > 0 &&
+                  slot !== state.slot && (
+                    <option key={label} value={slot}>
+                      {label}
+                    </option>
+                  ),
+              )}
+            </select>
           </div>
         </aside>
       )}
