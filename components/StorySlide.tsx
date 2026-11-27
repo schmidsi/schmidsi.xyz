@@ -31,7 +31,7 @@ export function StorySlide({
       <Frame zoom={zoom}>
         <div
           className="t-slide-title"
-          style={{ zoom: titleZoom(slide.heading ?? '', 34) }}
+          data-fit={titleZoom(slide.heading ?? '', 34)}
         >
           {slide.heading}
         </div>
@@ -47,7 +47,7 @@ export function StorySlide({
   return (
     <Frame zoom={zoom}>
       {slide.heading && <div className="t-slide-kicker">{slide.heading}</div>}
-      <div style={{ zoom: titleZoom(slide.text.join(' '), 85) }}>
+      <div data-fit={titleZoom(slide.text.join(' '), 85)}>
         {slide.text.map((paragraph) => (
           <div key={paragraph} className="t-slide-body">
             {paragraph}
@@ -71,7 +71,7 @@ export function StoryEnd({
   return (
     <Frame zoom={zoom}>
       <div className="t-slide-kicker">Read the full post</div>
-      <div className="t-slide-body" style={{ zoom: titleZoom(title, 60) }}>
+      <div className="t-slide-body" data-fit={titleZoom(title, 60)}>
         {title}
       </div>
       <div className="t-slide-hook break-all">{url}</div>

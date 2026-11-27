@@ -34,10 +34,12 @@ export function getStory(slug: string): StorySlide[] | undefined {
   return parseStory(fs.readFileSync(file, 'utf8'));
 }
 
-// Titles differ a lot in length but the picture has a fixed size. Text of
-// `fits` characters keeps the size of its style, longer text shrinks so it
-// covers about the same area (area grows with the square of the size).
-// Shorter text only grows where a layout allows it, up to `max`.
+// Titles differ a lot in length but the picture has a fixed size. This is
+// the starting size of a text, as a factor on the size of its style: text of
+// `fits` characters keeps that size, longer text is smaller so it covers
+// about the same area (area grows with the square of the size), shorter text
+// grows where a layout allows it, up to `max`. Only a starting point:
+// components/Canvas.tsx measures and shrinks whatever still overflows.
 export function titleZoom(text: string, fits: number, max = 1): number {
   return Math.min(max, Math.sqrt(fits / text.length));
 }

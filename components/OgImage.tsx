@@ -19,8 +19,8 @@ export function OgImage({
 }) {
   return (
     <Canvas {...OG_SIZE} zoom={zoom} className="p-[72px]">
-      {/* Long titles shrink to fit, short ones grow, see titleZoom */}
-      <div className="t-og-title" style={{ zoom: titleZoom(title, 80, 2) }}>
+      {/* Short titles grow, see titleZoom. Canvas shrinks what overflows */}
+      <div className="t-og-title" data-fit={titleZoom(title, 80, 2)}>
         {title}
       </div>
       {subtitle && <div className="t-og-subtitle">{subtitle}</div>}
@@ -32,7 +32,7 @@ export function OgImage({
 export function HomeOgImage({ zoom }: { zoom?: number }) {
   return (
     <Canvas {...OG_SIZE} zoom={zoom} className="p-[72px]">
-      <div className="mt-auto" style={{ zoom: 7.4 }}>
+      <div className="mt-auto" data-fit={7.4}>
         <SiteName />
       </div>
       <div className="t-og-subtitle">Personal website and blog</div>

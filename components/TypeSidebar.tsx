@@ -208,8 +208,13 @@ export function TypeSidebar() {
           <div className="text-neutral-400">
             {original
               ? 'Original: the site as it is'
-              : (fonts.find((font) => font.value === overrides.base?.font)
-                  ?.label ?? 'No base font set')}
+              : // Slots can share a font, the weights tell them apart
+                `${
+                  fonts.find((font) => font.value === overrides.base?.font)
+                    ?.label ?? 'No base font'
+                } · text ${overrides.base?.weight ?? 400} · titles ${
+                  overrides.heading?.weight ?? 700
+                }`}
           </div>
 
           <div className="-mx-1 flex-1 space-y-1 overflow-y-auto px-1">
