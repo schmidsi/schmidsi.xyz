@@ -1,14 +1,18 @@
 import Link from 'next/link';
-import { Label } from '@/app/design/Label';
+import { Label, Wide } from '@/app/design/Label';
 import { ExternalLink } from '@/components/ExternalLink';
 import { LinkList, LinkListItem } from '@/components/LinkList';
 import { Notice } from '@/components/Notice';
+import { HomeOgImage, OgImage } from '@/components/OgImage';
 import { SiteHeader, SiteTitle } from '@/components/SiteHeader';
 import { SocialLinks } from '@/components/SocialLinks';
 import { SpotlightBox } from '@/components/SpotlightBox';
+import { StoryPicture } from '@/components/StorySlide';
 import { TalkMeta } from '@/components/TalkMeta';
 import { YouTubeEmbed } from '@/components/YouTubeEmbed';
 import { featuredTalks, talkSlug, youtubeRef } from '@/app/speaking/talks';
+import { getPosts } from '@/lib/posts';
+import { getStory } from '@/lib/story';
 
 // Every component and text style of the site on one page, with dummy text.
 // Made to judge fonts with the dev sidebar (components/TypeSidebar.tsx), and
@@ -21,6 +25,11 @@ export const metadata = {
 const talk = featuredTalks.find(youtubeRef)!;
 
 export default function DesignPage() {
+  // The pictures of the newest post that has a story
+  const post =
+    getPosts().find((post) => getStory(post.slug)) ?? getPosts()[0];
+  const story = getStory(post.slug);
+
   return (
     <div>
       <p className="t-meta">
@@ -171,8 +180,32 @@ export default function DesignPage() {
           decide which ones we like best.
         </p>
 
-        <Label>Footer</Label>
       </main>
+
+      <Label>OG images (all of them: /design/og/)</Label>
+      <Wide>
+        <HomeOgImage zoom={0.5} />
+        <OgImage title={post.title} subtitle={post.description} zoom={0.5} />
+      </Wide>
+
+      {story && (
+        <>
+          <Label>Story slides (all of them: /design/slides/)</Label>
+          <Wide>
+            {[...story, null].map((_, i) => (
+              <StoryPicture
+                key={i}
+                post={post}
+                slides={story}
+                page={i + 1}
+                zoom={0.36}
+              />
+            ))}
+          </Wide>
+        </>
+      )}
+
+      <Label>Footer</Label>
     </div>
   );
 }

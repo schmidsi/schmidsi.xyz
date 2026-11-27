@@ -82,6 +82,17 @@ export function TypeSidebar() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }, [state]);
 
+  // Every open tab shows the same slot and settings: another tab saving its
+  // state fires a storage event here. Saving it back unchanged fires none, so
+  // the tabs do not ping-pong.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) setState(load());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   // The current values are read from the page while rendering, so they lag
   // one render behind a change or a navigation. Render once more.
   useEffect(() => refresh((n) => n + 1), [state, pathname]);
