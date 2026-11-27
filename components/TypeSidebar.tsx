@@ -313,9 +313,13 @@ export function TypeSidebar() {
               className={button}
               // Also clears ignored values, so not tied to the css
               disabled={original || Object.keys(overrides).length === 0}
-              onClick={() => setSlot(state.slot, {})}
+              // Asks first: a slot can hold a lot of tuning and there is no undo
+              onClick={() =>
+                confirm(`Clear all settings of slot ${SLOTS[state.slot]}?`) &&
+                setSlot(state.slot, {})
+              }
             >
-              Reset
+              Clear slot
             </button>
             <select
               className={`${field} ml-auto w-auto`}
