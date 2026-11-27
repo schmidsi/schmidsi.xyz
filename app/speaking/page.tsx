@@ -1,12 +1,10 @@
-import { Fragment } from 'react';
-import Link from 'next/link';
-import { ExternalLink } from '@/components/ExternalLink';
+import { LinkList, LinkListItem } from '@/components/LinkList';
 import { SiteHeader } from '@/components/SiteHeader';
+import { TalkMeta } from '@/components/TalkMeta';
 import {
   featuredTalks,
   interviews,
   otherTalks,
-  talkContext,
   talkSlug,
 } from '@/app/speaking/talks';
 import type { Talk } from '@/app/speaking/talks';
@@ -21,34 +19,17 @@ export const metadata = {
 
 function TalkList({ talks }: { talks: Talk[] }) {
   return (
-    // No bullets: each entry is two lines, the gap separates them
-    <ul className="list-none pl-0 [&>li]:my-5 [&>li]:pl-0 [&>li]:leading-snug">
+    <LinkList>
       {talks.map((talk) => (
-        <li key={talk.href}>
-          <Link href={`/speaking/${talkSlug(talk)}/`}>{talk.title}</Link>
-          <span className="mt-1 block text-sm text-gray-500">
-            {talkContext(talk)}
-            {talk.with && (
-              <>
-                {' · with '}
-                {talk.with.map((person, i) => (
-                  <Fragment key={person.href}>
-                    {/* nowrap keeps the comma next to the icon */}
-                    <span className="whitespace-nowrap">
-                      <ExternalLink href={person.href}>
-                        {person.name}
-                      </ExternalLink>
-                      {i < talk.with!.length - 1 && ','}
-                    </span>
-                    {i < talk.with!.length - 1 && ' '}
-                  </Fragment>
-                ))}
-              </>
-            )}
-          </span>
-        </li>
+        <LinkListItem
+          key={talk.href}
+          href={`/speaking/${talkSlug(talk)}/`}
+          title={talk.title}
+        >
+          <TalkMeta talk={talk} />
+        </LinkListItem>
       ))}
-    </ul>
+    </LinkList>
   );
 }
 

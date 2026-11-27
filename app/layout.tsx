@@ -52,7 +52,7 @@ export default function RootLayout({
       <body className="font-sans">
         <div className="max-w-2xl p-8">
           {children}
-          <footer className="mt-16 text-sm text-gray-500">
+          <footer className="t-meta mt-16">
             <Link href="/" className="hover:underline">
               Home
             </Link>

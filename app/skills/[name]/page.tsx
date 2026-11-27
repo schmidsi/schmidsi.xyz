@@ -86,7 +86,7 @@ export default async function SkillPage({ params }: Props) {
     <div>
       <SiteHeader />
       <main className="prose mt-8 mb-8">
-        <p className="text-sm text-gray-500">
+        <p className="t-meta">
           Agent skill ·{' '}
           {history && (
             <>

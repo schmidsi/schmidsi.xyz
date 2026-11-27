@@ -1,4 +1,5 @@
 import { ExternalLink } from '@/components/ExternalLink';
+import { Notice } from '@/components/Notice';
 import { SiteHeader } from '@/components/SiteHeader';
 import { notFound } from 'next/navigation';
 import { getPost, getAllPostSlugs, formatDate } from '@/lib/posts';
@@ -76,15 +77,15 @@ export default async function PostPage({ params }: Props) {
       <SiteHeader />
       <main className="prose mt-8 mb-8">
         {post.canonical && (
-          <aside className="mb-6 border-l-4 border-gray-300 bg-slate-100 p-3 text-sm">
+          <Notice>
             This is a repost, kept here as an archive. It was originally
             published{post.publisher ? ` on ${post.publisher}` : ''} on{' '}
             {formatDate(post.date)}.{' '}
             <ExternalLink href={post.canonical}>Read the original</ExternalLink>
-          </aside>
+          </Notice>
         )}
         <h1 className="mb-2">{post.title}</h1>
-        <time dateTime={post.date} className="text-sm text-gray-500">
+        <time dateTime={post.date} className="t-meta">
           {formatDate(post.date)}
         </time>
         <MDXContent components={{ a: PostLink }} />

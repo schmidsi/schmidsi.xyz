@@ -4,7 +4,6 @@
 @theme {
   --font-sans: var(--font-figtree);
   --font-mono: var(--font-roboto-mono);
-  --leading-negative: 0.8;
 }
 
 /* Long identifiers in inline code (API names, paths, urls) have no break
@@ -27,4 +26,66 @@ a {
 }
 a:hover {
   text-decoration-color: currentColor;
+}
+
+/* Named text styles, like the styles of a word processor. Every piece of text
+   on the site is one of these or a prose element (h1, h2, h3, body text,
+   code). lib/type-styles.ts lists them all for the dev sidebar, /design shows
+   them side by side. Unlayered, so they win over utilities and prose. */
+.t-site-title {
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 0.8;
+  color: --theme(--color-gray-400);
+}
+.t-site-title-small {
+  font-size: 1.25rem;
+}
+
+.t-text {
+  color: --theme(--color-gray-700);
+}
+
+.t-meta,
+.t-list-subtitle {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: --theme(--color-gray-500);
+}
+
+/* A list entry is two lines, the gap above the title separates the entries */
+.t-list-title {
+  display: block;
+  width: fit-content;
+  margin-top: 1.125rem;
+  font-weight: 500;
+  line-height: 1.375;
+  color: --theme(--color-gray-900);
+  text-decoration-line: underline;
+}
+.t-list-subtitle {
+  display: block;
+  margin-top: 0.125rem;
+}
+.t-list-subtitle a {
+  font-weight: 500;
+  color: --theme(--color-gray-900);
+  text-decoration-line: underline;
+}
+
+.t-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: --theme(--color-gray-500);
+}
+.t-spotlight-title {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: --theme(--color-gray-900);
 }
