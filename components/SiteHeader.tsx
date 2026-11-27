@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 const name = (
   <>
-    <span className="initial">S</span>imon <br />
-    <span className="initial">E</span>manuel
+    Simon <br />
+    Emanuel
   </>
 );
 

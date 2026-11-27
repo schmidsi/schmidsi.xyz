@@ -36,13 +36,10 @@ a:hover {
   font-size: 3.75rem;
   font-weight: 700;
   line-height: 0.8;
-  color: --theme(--color-gray-400);
+  color: --theme(--color-gray-900);
 }
 .t-site-title-small {
   font-size: 1.25rem;
-}
-.t-site-title .initial {
-  color: --theme(--color-gray-900);
 }
 
 .t-text {
