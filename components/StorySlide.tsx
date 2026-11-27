@@ -1,18 +1,16 @@
 import type { ReactNode } from 'react';
 import { Canvas } from '@/components/Canvas';
-import { SiteName } from '@/components/SiteHeader';
 import { titleZoom } from '@/lib/story';
 import type { StorySlide as Slide } from '@/lib/story';
 
 // One slide of a story (lib/story.ts): 1080x1350, the portrait format of an
 // Instagram carousel. The cover has the title and the hook, the others make
-// one point each, StoryEnd closes with where to read the post. No page
-// numbers and no swipe hint: the app shows both itself.
+// one point each, StoryEnd closes with where to read the post. Text only: no
+// wordmark, page numbers or swipe hint, the app shows the account and both.
 
 function Frame({ zoom, children }: { zoom?: number; children: ReactNode }) {
   return (
     <Canvas width={1080} height={1350} zoom={zoom} className="p-[88px]">
-      <SiteName />
       <div className="my-auto">{children}</div>
     </Canvas>
   );

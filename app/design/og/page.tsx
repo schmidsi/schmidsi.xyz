@@ -3,9 +3,7 @@ import { Label, Wide } from '@/app/design/Label';
 import { HomeOgImage, OgImage } from '@/components/OgImage';
 import { getPosts } from '@/lib/posts';
 
-// The OG image layouts, with real posts: the newest one, the one with the
-// longest title and the one with the shortest, since the title length is
-// what a layout has to survive.
+// The OG image of the home page and of every post
 export const metadata = { title: 'Design: OG images', robots: 'noindex' };
 
 // Half size: about as large as a link preview is in a feed
@@ -13,8 +11,6 @@ const zoom = 0.5;
 
 export default function OgDesignPage() {
   const posts = getPosts();
-  const byLength = [...posts].sort((a, b) => a.title.length - b.title.length);
-  const samples = [...new Set([posts[0], byLength.at(-1)!, byLength[0]])];
 
   return (
     <div>
@@ -30,22 +26,17 @@ export default function OgDesignPage() {
         <HomeOgImage subtitle="Personal website and blog" zoom={zoom} />
       </Wide>
 
-      {samples.map((post) => {
-        const props = {
-          title: post.title,
-          subtitle: post.description,
-          zoom,
-        };
-        return (
-          <div key={post.slug}>
-            <Label>{`${post.slug}: stack, type`}</Label>
-            <Wide>
-              <OgImage {...props} layout="stack" />
-              <OgImage {...props} layout="type" />
-            </Wide>
-          </div>
-        );
-      })}
+      <Label>Posts</Label>
+      <Wide>
+        {posts.map((post) => (
+          <OgImage
+            key={post.slug}
+            title={post.title}
+            subtitle={post.description}
+            zoom={zoom}
+          />
+        ))}
+      </Wide>
     </div>
   );
 }
