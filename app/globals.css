@@ -41,6 +41,9 @@ a:hover {
 .t-site-title-small {
   font-size: 1.25rem;
 }
+.t-site-title .initial {
+  color: --theme(--color-gray-900);
+}
 
 .t-text {
   color: --theme(--color-gray-700);
@@ -88,4 +91,91 @@ a:hover {
   font-weight: 700;
   line-height: 1.35;
   color: --theme(--color-gray-900);
+}
+
+/* Canvases: pictures with fixed pixel dimensions (OG images, story slides),
+   built as HTML and saved as a screenshot. Everything in them is sized in px,
+   never rem: a picture must not change with the base font size of the site.
+   A theme only sets these three colors. */
+/* In a layer, so that utilities on a canvas (flex-row, padding) win */
+@layer components {
+  .canvas {
+    --canvas-bg: white;
+    --canvas-fg: --theme(--color-gray-900);
+    --canvas-muted: --theme(--color-gray-500);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--canvas-bg);
+    color: var(--canvas-fg);
+  }
+}
+
+.canvas-slate {
+  --canvas-bg: --theme(--color-slate-100);
+}
+.canvas-dark {
+  --canvas-bg: --theme(--color-gray-900);
+  --canvas-fg: white;
+  --canvas-muted: --theme(--color-gray-400);
+}
+.canvas .t-site-title {
+  font-size: 34px;
+  color: var(--canvas-muted);
+}
+.canvas .t-site-title .initial {
+  color: var(--canvas-fg);
+}
+
+.t-canvas-meta {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--canvas-muted);
+}
+.t-og-title {
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-og-subtitle {
+  margin-top: 28px;
+  font-size: 36px;
+  line-height: 1.3;
+  color: var(--canvas-muted);
+  text-wrap: balance;
+}
+.t-slide-title {
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.t-slide-hook {
+  margin-top: 48px;
+  font-size: 52px;
+  line-height: 1.25;
+  color: var(--canvas-muted);
+  text-wrap: balance;
+}
+.t-slide-kicker {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--canvas-muted);
+}
+.t-slide-body {
+  margin-top: 36px;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
 }

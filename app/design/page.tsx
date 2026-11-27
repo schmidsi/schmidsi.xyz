@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Label } from '@/app/design/Label';
 import { ExternalLink } from '@/components/ExternalLink';
 import { LinkList, LinkListItem } from '@/components/LinkList';
 import { Notice } from '@/components/Notice';
@@ -18,22 +20,19 @@ export const metadata = {
 
 const talk = featuredTalks.find(youtubeRef)!;
 
-// Names the component or style below it. Not a text style itself: fixed
-// system font, so it stays out of the comparison.
-function Label({ children }: { children: string }) {
-  return (
-    <div
-      className="not-prose mt-12 mb-3 border-t border-dashed border-gray-300 pt-1 text-gray-400"
-      style={{ font: '11px/1.5 ui-monospace, monospace' }}
-    >
-      {children}
-    </div>
-  );
-}
-
 export default function DesignPage() {
   return (
     <div>
+      <p className="t-meta">
+        Design: components and text styles ·{' '}
+        <Link href="/design/og/" className="underline">
+          OG images
+        </Link>{' '}
+        ·{' '}
+        <Link href="/design/slides/" className="underline">
+          Story slides
+        </Link>
+      </p>
       <Label>Site title, subpages</Label>
       <SiteHeader />
 

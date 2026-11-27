@@ -34,9 +34,10 @@ export function getStory(slug: string): StorySlide[] | undefined {
   return parseStory(fs.readFileSync(file, 'utf8'));
 }
 
-// Titles differ a lot in length but the picture has a fixed size. Text up to
+// Titles differ a lot in length but the picture has a fixed size. Text of
 // `fits` characters keeps the size of its style, longer text shrinks so it
 // covers about the same area (area grows with the square of the size).
-export function titleZoom(text: string, fits: number): number {
-  return Math.min(1, Math.sqrt(fits / text.length));
+// Shorter text only grows where a layout allows it, up to `max`.
+export function titleZoom(text: string, fits: number, max = 1): number {
+  return Math.min(max, Math.sqrt(fits / text.length));
 }

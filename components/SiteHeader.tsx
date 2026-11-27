@@ -2,10 +2,20 @@ import Link from 'next/link';
 
 const name = (
   <>
-    <span className="text-gray-900">S</span>imon <br />
-    <span className="text-gray-900">E</span>manuel <br />
+    <span className="initial">S</span>imon <br />
+    <span className="initial">E</span>manuel <br />
   </>
 );
+
+// The bare wordmark, for pictures (OG images, slides)
+export function SiteName() {
+  return (
+    <div className="t-site-title">
+      {name}
+      ses.eth
+    </div>
+  );
+}
 
 // The landing page title.
 export function SiteTitle() {
