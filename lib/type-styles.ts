@@ -13,7 +13,9 @@ export interface TypeStyle {
 }
 
 export const typeStyles: TypeStyle[] = [
-  { id: 'base', label: 'Base (everything)', selector: 'body' },
+  // html too: every other size on the site is in rem, so only the root font
+  // size scales them. body alone would change nothing visible.
+  { id: 'base', label: 'Base (everything)', selector: 'html, body' },
   { id: 'site-title', label: 'Site title', selector: '.t-site-title' },
   {
     id: 'site-title-small',

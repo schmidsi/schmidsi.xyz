@@ -140,9 +140,11 @@ export function TypeSidebar() {
         <aside
           className="fixed top-4 right-4 bottom-20 z-[1000] flex w-72 flex-col gap-2 rounded-2xl bg-neutral-900 p-3 text-neutral-100 shadow-xl"
           // bottom-20 leaves room for the Agentation button. The inline font
-          // keeps the sidebar out of reach of the styles it edits
+          // keeps the sidebar out of reach of the styles it edits, and the
+          // zoom undoes a changed base size: the sidebar is sized in rem too
           style={{
-            font: '12px/1.5 system-ui, sans-serif',
+            zoom: 16 / parseFloat(getComputedStyle(document.documentElement).fontSize),
+            font: '0.75rem/1.5 system-ui, sans-serif',
             letterSpacing: 'normal',
             textTransform: 'none',
           }}
