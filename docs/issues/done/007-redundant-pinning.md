@@ -77,6 +77,17 @@ Reported upstream (2026-10-24), from the fork in `~/Repos/@omnipin/`:
 
 Once 203 ships in a release, drop `patches/omnipin@3.1.3.patch`.
 
+Status (2026-11-27):
+
+- 204 merged, released in omnipin 3.2.0.
+- 205 fixed by upstream PR 208 (CAR blocks in DAG order), released in 4.0.0. 4.0.0 is
+  breaking only for omnipin's own ENS updates (Zodiac replaced by the ENSv2 permissioned
+  resolver), which this repo does not use.
+- 203 reworked after review: dot-paths stay excluded, `--include-dotfiles` opts in. Once
+  released, `deploy.sh` and `check-pack.sh` need `--include-dotfiles .well-known`
+  instead of the patch.
+- filebase-upload PR 6: no response yet.
+
 ## Progress (2026-10-24)
 
 Decided: Filebase + Filecoin (two independent operators, one free, one verifiable and
@@ -94,7 +105,8 @@ paid). Pinata stays optional as a third copy.
   `0x569540e41c3f952aea495d6f130d62094118565cf8a5e556de2cd430e96d84e7` (2026-10-24).
 - Filecoin Pay topped up to 2.20 USDFC, paid until 2028-03.
 
-Left: drop `patches/omnipin@3.1.3.patch` once 203 ships in a release.
+Left: once 203 ships, upgrade omnipin, drop `patches/omnipin@3.1.3.patch` and pass
+`--include-dotfiles .well-known` in `deploy.sh` and `check-pack.sh`.
 
 ## Verification
 
