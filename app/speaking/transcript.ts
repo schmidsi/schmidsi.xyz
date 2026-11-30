@@ -13,6 +13,8 @@ export interface Transcript {
   durationSeconds: number;
   // Second of the video where the talk starts, when it is not at the start
   from?: number;
+  // Second where it ends, when the video goes on after the talk
+  to?: number;
   paragraphs: { time: string; text: string }[];
 }
 
@@ -33,6 +35,7 @@ export function parseTranscript(fileContents: string): Transcript {
         : String(data.uploaded),
     durationSeconds: Number(data.duration),
     from: data.from ? Number(data.from) : undefined,
+    to: data.to ? Number(data.to) : undefined,
     paragraphs,
   };
 }

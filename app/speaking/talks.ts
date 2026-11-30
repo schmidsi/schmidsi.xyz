@@ -75,6 +75,16 @@ export const talks: Talk[] = [
     ],
   },
   {
+    title: 'Decentralized Websites with ENS, Omnipin and Safe',
+    kind: 'Talk',
+    event: 'DePIN Day',
+    location: 'Buenos Aires',
+    year: 2025,
+    // The recording is the whole Filecoin Onchain Cloud launch stream
+    href: youtube('7iDcHlg1hIw', 2750),
+    note: 'Short segment in the Filecoin Onchain Cloud launch stream',
+  },
+  {
     title: 'ENS - Identity in Your Apps',
     kind: 'Talk',
     event: 'ETHGlobal New Delhi',
