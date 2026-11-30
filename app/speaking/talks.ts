@@ -12,6 +12,12 @@ export interface Person {
   href: string;
 }
 
+// Another place the same talk can be watched, shown on the talk's own page
+export interface ExtraLink {
+  label: string;
+  href: string;
+}
+
 export interface Talk {
   title: string;
   kind:
@@ -32,6 +38,8 @@ export interface Talk {
   description?: string;
   // Shown after the year when the link is not a plain recording
   note?: string;
+  // Other recordings of the same talk, for example on X
+  alsoWatch?: ExtraLink[];
   // Others on stage or in the recording, shown in the grey line
   with?: Person[];
 }
@@ -83,6 +91,16 @@ export const talks: Talk[] = [
     // The recording is the whole Filecoin Onchain Cloud launch stream
     href: youtube('7iDcHlg1hIw', 2750),
     note: 'Short segment in the Filecoin Onchain Cloud launch stream',
+    alsoWatch: [
+      {
+        label: "Filecoin's live broadcast replay on X",
+        href: 'https://x.com/i/broadcasts/1jMJgRPaADwGL',
+      },
+      {
+        label: "Filecoin's clip of my part on X",
+        href: 'https://x.com/Filecoin/status/1993755731347050890',
+      },
+    ],
   },
   {
     title: 'ENS - Identity in Your Apps',

@@ -117,6 +117,17 @@ export default async function TalkPage({ params }: Props) {
         <p>
           <ExternalLink href={talk.href}>{sourceLabel(talk)}</ExternalLink>
         </p>
+        {talk.alsoWatch && (
+          <p>
+            Also:{' '}
+            {talk.alsoWatch.map((link, i) => (
+              <Fragment key={link.href}>
+                {i > 0 && ' · '}
+                <ExternalLink href={link.href}>{link.label}</ExternalLink>
+              </Fragment>
+            ))}
+          </p>
+        )}
 
         {slides && (
           <>
