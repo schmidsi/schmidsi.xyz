@@ -1,14 +1,16 @@
 import { Fragment } from 'react';
 import { ExternalLink } from '@/components/ExternalLink';
 import { talkContext } from '@/app/speaking/talks';
+import { viewsSummary } from '@/app/speaking/views';
 import type { Talk } from '@/app/speaking/talks';
 
-// "Workshop · Devcon SEA, Bangkok · 2024 · with Rob, Abena": the grey line of
+// "Workshop · Devcon SEA, Bangkok · 2024 · 243 views · with Rob, Abena": the grey line of
 // a talk, in the list and on its own page.
 export function TalkMeta({ talk }: { talk: Talk }) {
   return (
     <>
       {talkContext(talk)}
+      {viewsSummary(talk) && ` · ${viewsSummary(talk)}`}
       {talk.with && (
         <>
           {' · with '}

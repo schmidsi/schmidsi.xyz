@@ -3,7 +3,8 @@
 // order is approximate. Interviews and podcasts are listed at the end, the
 // page shows them in their own section.
 //
-// `featured` marks the recordings to watch first. The page exists to be sent
+// `featured` marks the recordings to watch first: the best ones and, since the
+// view counts are public, the most watched. The page exists to be sent
 // along with a talk application, and a reviewer watches one or two at most.
 
 // Co-speakers, panelists or hosts. Linked to X, or to LinkedIn without X
@@ -90,6 +91,7 @@ export const talks: Talk[] = [
     year: 2025,
     // The recording is the whole Filecoin Onchain Cloud launch stream
     href: youtube('7iDcHlg1hIw', 2750),
+    featured: true,
     note: 'Short segment in the Filecoin Onchain Cloud launch stream',
     alsoWatch: [
       {
@@ -353,6 +355,7 @@ export const talks: Talk[] = [
     location: 'San Francisco',
     year: 2022,
     href: youtube('obOEMAZ-05s'),
+    featured: true,
   },
   {
     title: 'Quickstart to Subgraph Development & Querying',
@@ -361,6 +364,7 @@ export const talks: Talk[] = [
     location: 'Mexico City',
     year: 2022,
     href: youtube('GcfRcnuJX6I', 107),
+    featured: true,
   },
   {
     title: 'Tools & Infra',
@@ -382,6 +386,7 @@ export const talks: Talk[] = [
     location: 'online',
     year: 2022,
     href: youtube('P4krvtdBABI', 39),
+    featured: true,
   },
   {
     title: 'Exploring the Baseledger Subgraph',

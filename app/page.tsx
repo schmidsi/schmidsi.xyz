@@ -7,6 +7,7 @@ import { alternates } from '@/lib/site';
 import { getSkills, skillDate } from '@/lib/skills';
 import { pickSpotlight } from '@/lib/spotlight';
 import { talks, featuredTalks, talkSlug } from '@/app/speaking/talks';
+import { viewsSummary } from '@/app/speaking/views';
 
 export const metadata = { alternates: alternates('/') };
 
@@ -45,6 +46,7 @@ export default function HomePage() {
               title={talk.title}
             >
               {talk.event} {talk.year}
+              {viewsSummary(talk) && ` · ${viewsSummary(talk)}`}
             </LinkListItem>
           ))}
           <LinkListItem

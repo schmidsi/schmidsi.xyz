@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ExternalLink } from '@/components/ExternalLink';
 import { SiteHeader } from '@/components/SiteHeader';
 import { TalkMeta } from '@/components/TalkMeta';
+import { formatCount, getViews, viewsAsOf } from '@/app/speaking/views';
+import { formatDate } from '@/lib/posts';
 import { YouTubeEmbed } from '@/components/YouTubeEmbed';
 import {
   getTalk,
@@ -127,6 +129,21 @@ export default async function TalkPage({ params }: Props) {
               </Fragment>
             ))}
           </p>
+        )}
+
+        {getViews(talk).length > 0 && (
+          <>
+            <h2>Views</h2>
+            <ul>
+              {getViews(talk).map((view) => (
+                <li key={`${view.source}-${view.label}`}>
+                  {formatCount(view.count)} on {view.source}
+                  {view.label && `, ${view.label}`}
+                </li>
+              ))}
+            </ul>
+            <p className="t-meta">As of {formatDate(viewsAsOf)}.</p>
+          </>
         )}
 
         {slides && (

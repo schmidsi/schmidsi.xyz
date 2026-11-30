@@ -1,13 +1,16 @@
 import { LinkList, LinkListItem } from '@/components/LinkList';
 import { SiteHeader } from '@/components/SiteHeader';
 import { TalkMeta } from '@/components/TalkMeta';
+import { allViewsSummary, viewsAsOf } from '@/app/speaking/views';
 import {
   featuredTalks,
   interviews,
   otherTalks,
   talkSlug,
+  talks,
 } from '@/app/speaking/talks';
 import type { Talk } from '@/app/speaking/talks';
+import { formatDate } from '@/lib/posts';
 import { alternates } from '@/lib/site';
 
 export const metadata = {
@@ -42,6 +45,10 @@ export default function SpeakingPage() {
         <p>
           Recordings and transcripts of my conference talks, workshops, panels,
           interviews and podcasts.
+        </p>
+        <p className="t-meta">
+          Views in total: {allViewsSummary(talks)}, as of{' '}
+          {formatDate(viewsAsOf)}. Numbers in public, small ones included.
         </p>
 
         {/* Curated on top: whoever reviews a talk application skims */}

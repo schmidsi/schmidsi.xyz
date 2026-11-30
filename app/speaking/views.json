@@ -1,0 +1,255 @@
+{
+  "asOf": "2026-11-26",
+  "talks": {
+    "the-trust-layer-in-the-agentic-stack-erc-8004-agentic-zero-2025": [
+      {
+        "source": "YouTube",
+        "count": 243
+      }
+    ],
+    "decentralized-websites-with-ens-omnipin-and-safe-depin-day-2025": [
+      {
+        "source": "YouTube",
+        "count": 1342
+      },
+      {
+        "source": "X",
+        "label": "Filecoin's clip of my part",
+        "count": 20158
+      },
+      {
+        "source": "X",
+        "label": "Filecoin's broadcast post, which embeds the live stream",
+        "count": 3356379
+      }
+    ],
+    "ens-identity-in-your-apps-ethglobal-new-delhi-2025": [
+      {
+        "source": "YouTube",
+        "count": 53
+      }
+    ],
+    "under-the-hood-naming-identity-interoperability-ethaccra-2025": [
+      {
+        "source": "YouTube",
+        "count": 46
+      }
+    ],
+    "zerotodapp-at-ethcc-cannes-ethcc-8-2025": [
+      {
+        "source": "YouTube",
+        "count": 86
+      }
+    ],
+    "zero-to-dapp-devcon-sea-2024": [
+      {
+        "source": "YouTube",
+        "count": 280
+      }
+    ],
+    "oracles-panel-datapalooza-2024": [
+      {
+        "source": "YouTube",
+        "count": 83
+      }
+    ],
+    "eth-infrastructure-challenges-and-solutions-l2con-2024": [
+      {
+        "source": "YouTube",
+        "count": 120
+      }
+    ],
+    "unleash-the-graphs-data-eth-belgrade-2024": [
+      {
+        "source": "YouTube",
+        "count": 15
+      }
+    ],
+    "subgraphs-as-read-oriented-rollups-ethereumzuri-ch-2024": [
+      {
+        "source": "YouTube",
+        "count": 10
+      }
+    ],
+    "first-look-at-timeseries-and-aggregations-graph-builders-office-hours-27-2024": [
+      {
+        "source": "YouTube",
+        "count": 172
+      }
+    ],
+    "querying-and-indexing-smart-contract-data-on-ethglobal-istanbul-2023": [
+      {
+        "source": "YouTube",
+        "count": 315
+      }
+    ],
+    "supercharge-web2-data-with-web3-technologies-dappcon-2023": [
+      {
+        "source": "YouTube",
+        "count": 14
+      }
+    ],
+    "querying-and-indexing-smart-contract-data-on-ethglobal-new-york-2023": [
+      {
+        "source": "YouTube",
+        "count": 271
+      }
+    ],
+    "new-use-cases-benefits-derived-from-transforming-blockchain-oracle-summit-2023": [
+      {
+        "source": "YouTube",
+        "count": 59
+      }
+    ],
+    "whats-next-for-the-graph-eth-belgrade-2023": [
+      {
+        "source": "YouTube",
+        "count": 52
+      }
+    ],
+    "querying-and-indexing-smart-contract-data-on-ethglobal-waterloo-2023": [
+      {
+        "source": "YouTube",
+        "count": 272
+      }
+    ],
+    "unleash-avalanche-data-avalanche-summit-ii-2023": [
+      {
+        "source": "YouTube",
+        "count": 46
+      }
+    ],
+    "the-graph-workshop-ethdam-2023": [
+      {
+        "source": "YouTube",
+        "count": 73
+      }
+    ],
+    "querying-and-indexing-smart-contract-data-on-ethglobal-lisbon-2023": [
+      {
+        "source": "YouTube",
+        "count": 177
+      }
+    ],
+    "whats-next-for-the-graph-ethdenver-2023": [
+      {
+        "source": "YouTube",
+        "count": 171
+      }
+    ],
+    "data-science-subgraph-development-ethdenver-2023": [
+      {
+        "source": "YouTube",
+        "count": 37
+      }
+    ],
+    "hackathon-starter-kit-shill-your-stack-with-austin-griffith-2022": [
+      {
+        "source": "YouTube",
+        "count": 472
+      }
+    ],
+    "whats-next-for-the-graph-ethgathering-2022": [
+      {
+        "source": "YouTube",
+        "count": 7
+      }
+    ],
+    "the-state-of-data-infrastructure-ethgathering-2022": [
+      {
+        "source": "YouTube",
+        "count": 14
+      }
+    ],
+    "building-a-custom-nft-subgraph-ethnewyork-2022": [
+      {
+        "source": "YouTube",
+        "count": 233
+      }
+    ],
+    "full-stack-web3-development-with-the-graph-ethsanfrancisco-2022": [
+      {
+        "source": "YouTube",
+        "count": 1770
+      }
+    ],
+    "quickstart-to-subgraph-development-querying-ethmexico-2022": [
+      {
+        "source": "YouTube",
+        "count": 732
+      }
+    ],
+    "tools-infra-ethday-2022": [
+      {
+        "source": "YouTube",
+        "count": 70
+      }
+    ],
+    "building-subgraphs-with-the-graph-nfthack-2022": [
+      {
+        "source": "YouTube",
+        "count": 796
+      }
+    ],
+    "exploring-the-baseledger-subgraph-ethatlanta-2021": [
+      {
+        "source": "YouTube",
+        "count": 48
+      }
+    ],
+    "the-graph-protocol-ethecole-at-ethcc-2021": [
+      {
+        "source": "YouTube",
+        "count": 254
+      }
+    ],
+    "front-end-architecture-overview-and-melon-js-m-1-2019": [
+      {
+        "source": "YouTube",
+        "count": 617
+      }
+    ],
+    "crypto-economics-pantalks-2018": [
+      {
+        "source": "SlideShare",
+        "count": 361
+      }
+    ],
+    "building-a-trading-bot-with-melon-js-m-0-2017": [
+      {
+        "source": "YouTube",
+        "count": 653
+      }
+    ],
+    "edge-node-the-graph-and-the-future-of-crypto-mastery-2023": [
+      {
+        "source": "YouTube",
+        "count": 377
+      }
+    ],
+    "do-fun-stupid-stuff-also-devfolio-2023": [
+      {
+        "source": "YouTube",
+        "count": 28
+      }
+    ],
+    "what-privacy-means-to-simon-hopr-at-ethcc-2022": [
+      {
+        "source": "YouTube",
+        "count": 37
+      }
+    ],
+    "solutions-engineer-at-edge-node-grtiq-podcast-2022": [
+      {
+        "source": "YouTube",
+        "count": 52
+      }
+    ],
+    "melonport-enzyme-2018": [
+      {
+        "source": "YouTube",
+        "count": 185
+      }
+    ]
+  }
+}
