@@ -40,6 +40,13 @@ session folder first, which is fine.
 | Substack  | Full post, with title, subtitle (frontmatter description) and the image on top. Send it to subscribers by email | Keep the inline links, handles link to X | Keep them as links to x.com |
 | Bluesky   | The frontmatter description as the teaser (or one the user wrote, never write your own), plus the blog URL. Posts are capped at 300 characters, and a thread of the full text reads worse than the link card | Only the blog URL | Drop them, X handles don't exist there |
 | Farcaster | Full text in one cast if the account allows long casts (Pro), otherwise a thread of casts up to 1024 bytes each | Only the blog URL, at the end as "Full post with links: <url>". The engage links live on the blog | Drop them |
+| Instagram | Only for posts with a story: the slides (`stories/<slug>/01.png` …, from `pnpm pictures`) as one carousel. Caption: the frontmatter description, then "Full post: ses.eth.limo (link in bio)" | None, links in captions don't work | Drop them |
+
+**Instagram: choose 4:5 in the crop step** (crop icon, bottom left, before
+"Next"). Instagram's default is a square, which cuts the slides at top and
+bottom, and the profile grid (3:4 tiles) then cuts the text at the sides.
+Remind Simon every time, and have him check the grid tile right after
+posting.
 
 For every platform, turn markdown links into their plain link text, except
 on Substack. Attach the frontmatter `image` (in `public/`) where the
