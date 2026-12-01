@@ -1,6 +1,6 @@
 # Issue 009: Point ses.eth at the Pinned Update of the Hiring Post
 
-**Status:** Open, waiting for Simon's wallet
+**Status:** ENS done, sharing the post is left
 **Created:** 2026-12-01
 
 Hand-over note. The edits to "Do Not Outsource Hiring To AI" and its story
@@ -8,43 +8,28 @@ Hand-over note. The edits to "Do Not Outsource Hiring To AI" and its story
 version: the ENS transaction needs Simon's browser wallet, which was not at
 hand on this machine.
 
-## State
+## Done
 
-- Pinned on Filebase only, check-pack passed:
-  `bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
-  (https://bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu.ipfs.dweb.link)
-- Built from 0ced455 (also has the updated omarchy-on-a-mac skill), so this CID
-  is the site as it is on main at the time of writing.
-- Filecoin refused the upload twice (`fetch failed`, `NGHTTP2_REFUSED_STREAM`),
-  although `pnpm run storage` reports the provider up. Retry with
-  `PROVIDERS=Filecoin pnpm run deploy`: the build is reproducible, so it pins
-  the same CID. Until then Filebase is the only copy.
-- `setContenthash` was never signed. The publish run was stopped while it
-  waited for approval, so IndexNow was not pinged either.
+- ses.eth points at `bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
+  (set by hand on explorer.ens.domains, 2026-12-01). ses.eth.limo serves the
+  new post text and the updated omarchy-on-a-mac skill.
+- Slides and per-platform texts are in `stories/do-not-outsource-hiring-to-ai/`
+  (gitignored): `01.png`–`07.png`, `x.txt`, `linkedin.txt`,
+  `linkedin-first-comment.txt`, `substack.md`, `bluesky.txt`,
+  `farcaster.txt`, `instagram-caption.txt`. Rules per platform: the
+  syndicate skill.
 
-## To finish
+## Left
 
-1. With the wallet at hand (or by hand on explorer.ens.domains: ses.eth, content hash `ipfs://<CID>`, then the IndexNow ping is still missing):
-   - Nothing changed on the site since 0ced455: `pnpm run publish bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
-     (ENS only, no rebuild).
-   - Otherwise: `pnpm run publish` (rebuilds and pins a new CID).
-2. Approve `setContenthash` at the `http://localhost:8545/tx/...` url the
-   script prints. On Linux no tab opens by itself, open it by hand.
-3. Check https://ses.eth.limo/posts/do-not-outsource-hiring-to-ai/ shows the
-   new text ("They'll perform better in another team").
-4. The story changed, so the Instagram slides are outdated:
-   `pnpm pictures do-not-outsource` (with `pnpm dev` running), then upload
-   `stories/do-not-outsource-hiring-to-ai/` by hand. The OG image is still
-   right (title and description did not change).
+1. Simon posts by hand (not through Aside, to avoid bot detection), then
+   sends the links. Add them as `engage:` in the post's frontmatter (order
+   and canonical urls: syndicate skill, step 4), commit, `pnpm test`, push,
+   `pnpm run deploy`, and Simon sets the contenthash by hand again.
+2. Filecoin has no copy of this CID: it refused the upload twice (`fetch
+   failed`, `NGHTTP2_REFUSED_STREAM`) while `pnpm run storage` reports the
+   provider up. The next deploy retries anyway.
+3. IndexNow answered 403 to a manual ping of the two changed pages, although
+   the key file is served (200). Maybe eth.limo blocks its verifier. Check
+   on the next publish, whose ping goes through the same path.
 
 Then move this file to `done/`.
-
-## Also new in this session (for context)
-
-- The site is now also worked on from Linux (Omarchy). `pnpm chrome` and
-  `pnpm pictures` find Chrome or Chromium there.
-- Deploy keys come from the 1Password service account "Simarchy" (read-only
-  on `Agents - Privileged`). Its token is in the system keyring, loaded by
-  `scripts/op.sh`, so deploys need no 1Password prompt.
-- In dev, `?cards` on a post url shows its OG image and slides beside the
-  text, and edits to a post's `.mdx` or `.story.md` show up without a reload.
