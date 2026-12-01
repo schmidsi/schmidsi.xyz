@@ -11,17 +11,17 @@ hand on this machine.
 ## State
 
 - Pinned on Filebase and Filecoin, check-pack passed:
-  `bafybeib3vgdd2q44sxbupftuowtqnlbd2wveu3w4hecuzoaje6vutel5vu`
-  (https://bafybeib3vgdd2q44sxbupftuowtqnlbd2wveu3w4hecuzoaje6vutel5vu.ipfs.dweb.link)
-- Built from c6f4493. Commits after b0264ce only touch scripts, so this CID
+  `bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
+  (https://bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu.ipfs.dweb.link)
+- Built from 0ced455 (also has the updated omarchy-on-a-mac skill), so this CID
   is the site as it is on main at the time of writing.
 - `setContenthash` was never signed. The publish run was stopped while it
   waited for approval, so IndexNow was not pinged either.
 
 ## To finish
 
-1. With the wallet at hand:
-   - Nothing changed on the site since c6f4493: `pnpm run publish bafybeib3vgdd2q44sxbupftuowtqnlbd2wveu3w4hecuzoaje6vutel5vu`
+1. With the wallet at hand (or by hand on explorer.ens.domains: ses.eth, content hash `ipfs://<CID>`, then the IndexNow ping is still missing):
+   - Nothing changed on the site since 0ced455: `pnpm run publish bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
      (ENS only, no rebuild).
    - Otherwise: `pnpm run publish` (rebuilds and pins a new CID).
 2. Approve `setContenthash` at the `http://localhost:8545/tx/...` url the
