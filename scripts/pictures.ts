@@ -25,7 +25,8 @@ const chrome =
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser']
         .map((name) =>
-          process.env.PATH.split(':')
+          (process.env.PATH ?? '')
+            .split(':')
             .map((dir) => path.join(dir, name))
             .find((p) => fs.existsSync(p)),
         )
