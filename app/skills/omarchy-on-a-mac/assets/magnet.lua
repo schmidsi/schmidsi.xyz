@@ -12,7 +12,8 @@
 --   * Windows you floated yourself (no tag): shortcuts just snap them.
 --
 -- Halves: a window alone on its workspace floats and snaps to that half; with
--- company it tiles and moves to that side, flipping the split if needed.
+-- company it tiles and moves to that side, flipping the split if needed, and
+-- the split is reset to an even 50/50.
 -- Thirds, quarters, center and maximize always float and snap.
 
 local TAG = "magnet"
@@ -194,7 +195,14 @@ local function half(dir, fx, fy, fw, fh)
     end
     local id, addr = ws_id(w), w.address
     retile_all(id)
-    later(function() to_side(addr, id, dir) end)
+    later(function()
+      to_side(addr, id, dir, function()
+        -- Make the split an even 50/50 (dwindle ratio 1.0 = equal halves).
+        -- Hyprland 0.56 wants the value before "exact".
+        hl.dispatch(hl.dsp.focus({ window = "address:" .. addr }))
+        hl.dispatch(hl.dsp.layout("splitratio 1 exact"))
+      end)
+    end)
   end
 end
 

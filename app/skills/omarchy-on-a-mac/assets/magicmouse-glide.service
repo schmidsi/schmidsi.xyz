@@ -1,0 +1,12 @@
+[Unit]
+Description=Momentum scrolling for the Apple Magic Mouse (virtual touchpad bridge)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/share/magicmouse-glide/venv/bin/python %h/.local/bin/magicmouse-glide
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,6 +1,6 @@
 ---
 name: omarchy-on-a-mac
-description: Make Omarchy (Arch Linux + Hyprland) on an old MacBook feel like macOS. Cmd shortcuts via Toshy, Magnet-style window snapping on Ctrl+Option+arrows, Cmd+Tab between workspaces, three-finger swipe between workspaces, Ctrl+Cmd+Space emoji picker, a touchpad that stays off while typing, stable Bluetooth headphones on video calls, no notification popups, and Thunderbird following the Omarchy theme. Has a separate section for Swiss and German Mac keyboards (Left Option typing @, #, [, |), and one for US keyboards. Use when someone installed Omarchy on a Mac and wants macOS muscle memory back, or asks about any of these tweaks.
+description: Make Omarchy (Arch Linux + Hyprland) on an old MacBook feel like macOS. Cmd shortcuts via Toshy, Magnet-style window snapping on Ctrl+Option+arrows, Cmd+Tab between workspaces, three-finger swipe between workspaces, Ctrl+Cmd+Space emoji picker, Cmd+C copying in Zed's terminal, momentum scrolling on the Magic Mouse, a touchpad that stays off while typing, stable Bluetooth headphones on video calls, no notification popups, and Thunderbird following the Omarchy theme. Has a separate section for Swiss and German Mac keyboards (Left Option typing @, #, [, |), and one for US keyboards. Use when someone installed Omarchy on a Mac and wants macOS muscle memory back, or asks about any of these tweaks.
 ---
 
 # Omarchy on a Mac, with macOS muscle memory
@@ -12,7 +12,7 @@ fighting Omarchy: every change lives in the user's own config, survives
 `omarchy update`, and can be undone file by file.
 
 Tested on an Intel MacBook (T2) with Omarchy 4.5, Hyprland 0.56 (Lua config),
-Toshy and Thunderbird 158. Hardware support for the Mac itself (keyboard,
+Toshy, Thunderbird 158, Zed and a Magic Mouse 2. Hardware support for the Mac itself (keyboard,
 Wi-Fi, audio drivers) is out of scope.
 
 ## For the agent applying this
@@ -72,6 +72,7 @@ the marks is lost on Toshy updates) and restart it with
 | Cmd+Tab, Cmd+Shift+Tab | Switch workspaces, most recently used first (1.3) |
 | Ctrl+Cmd+Space | Emoji picker (Omarchy's, normally Super+Ctrl+E) |
 | Ctrl+1 to 0 | Workspace 1 to 10, also inside terminals |
+| Cmd+C, Cmd+V in Zed | Copy and paste, also in Zed's terminal (1.10) |
 
 Lock the screen with Ctrl+Cmd+Q, as on a Mac. Omarchy puts the calculator
 there, so replace it in `~/.config/hypr/bindings.lua`:
@@ -103,8 +104,9 @@ mixes both, with these rules:
 - A window alone on its workspace floats and snaps to the half you press,
   like Magnet.
 - With other windows there, a half shortcut keeps it tiled and moves it to
-  that side, swapping with its neighbour. A top/bottom split flips to side by
-  side when you press ← or →, and the other way round.
+  that side, swapping with its neighbour, and resets the split to an even
+  50/50. A top/bottom split flips to side by side when you press ← or →, and
+  the other way round.
 - Windows floated by these shortcuts carry the Hyprland tag `magnet`. When a
   new app opens or is moved next to them, they rejoin the tiling, so the new
   app fills the free half instead of opening full screen behind them.
@@ -205,6 +207,67 @@ Thunderbird is not on that list, but the same mechanism works for it:
    `toolkit.legacyUserProfileCustomizations.stylesheets` in `user.js`.
 3. Run `omarchy theme refresh` once, then restart Thunderbird. It reads the
    styling only at startup, also after later theme changes.
+
+### 1.10 Cmd+C in Zed's terminal
+
+Zed is a GUI app, so Toshy sends Cmd+C as Ctrl+C. Physical Ctrl+C arrives as
+Ctrl+C too (Super+C, which Omarchy's universal copy turns into Ctrl+C). In the
+editor that copies, but in Zed's built-in terminal Ctrl+C stops the running
+command, and Zed can't tell the two keys apart.
+
+The "User Zed" keymap at the end of
+[toshy-omarchy-keymaps.py](assets/toshy-omarchy-keymaps.py) (part of 1.1) sends
+Cmd+C and Cmd+V in Zed as Ctrl+Insert and Shift+Insert, the other standard
+Linux copy and paste keys. [zed-keymap.json](assets/zed-keymap.json) goes to
+`~/.config/zed/keymap.json` (merge it if the file exists) and binds those keys
+to copy and paste in both the editor and the terminal. Cmd+C/V now copy and
+paste everywhere in Zed, and physical Ctrl+C still stops a command, as on a
+Mac.
+
+### 1.11 Momentum scrolling on the Magic Mouse
+
+On macOS a flick on the Magic Mouse keeps the page gliding after the finger
+lifts. On Linux the `hid_magicmouse` driver turns the finger into scroll-wheel
+steps, so apps never add momentum and it feels like an old wheel mouse.
+
+[magicmouse-glide.py](assets/magicmouse-glide.py) fixes this from user space.
+It grabs the mouse and passes pointer motion and clicks through a virtual
+mouse ("Magic Mouse Glide"). It drops the driver's wheel events and replays a
+sliding finger as a two-finger swipe on a virtual touchpad ("Magic Mouse Glide
+Surface"), lifting both fingers when the real one lifts. libinput then reports
+real touchpad scrolling, and apps add their own glide, the same as for the
+built-in trackpad. Chromium, Firefox and GTK apps do that; apps without
+momentum still scroll smoothly but stop when the finger lifts.
+
+```sh
+python3 -m venv ~/.local/share/magicmouse-glide/venv
+~/.local/share/magicmouse-glide/venv/bin/pip install evdev
+install -m 755 magicmouse-glide.py ~/.local/bin/magicmouse-glide
+cp magicmouse-glide.service ~/.config/systemd/user/
+systemctl --user enable --now magicmouse-glide
+```
+
+The user must be in the `input` group (for `/dev/uinput` and the mouse); check
+with `groups`. Then add to `~/.config/hypr/input.lua`:
+
+```lua
+-- Copy any pointer speed set for "magic-mouse-2" to the virtual mouse.
+hl.device({ name = "magic-mouse-glide", sensitivity = -0.76 })
+-- The virtual touchpad only scrolls. With tapping on, a short swipe counts as
+-- a two-finger tap and right-clicks.
+hl.device({ name = "magic-mouse-glide-surface", tap_to_click = false, tap_and_drag = false })
+```
+
+Notes:
+
+- Scroll direction follows the touchpad `natural_scroll` setting (content
+  follows the finger, like macOS), not the mouse setting.
+- Speed: set `Environment=GLIDE_GAIN=1.5` (or lower than 1) in the service.
+- It waits for the mouse when Bluetooth disconnects. `systemctl --user stop
+  magicmouse-glide` gives the plain driver behaviour back at once.
+- The virtual touchpad's name avoids the words "touchpad" and "trackpad", so
+  `omarchy-hw-touchpad` and the typing lock in 1.5 keep targeting the built-in
+  one.
 
 ## Part 2: Swiss and German Mac keyboards
 

@@ -51,3 +51,17 @@ keymap("User Omarchy WM chords in terminals", _omarchy_terms, when = lambda ctx:
     DESKTOP_ENV == 'hyprland' and
     ctx_app_is_terminal
 )
+
+
+# Zed: Cmd+C/V and physical Ctrl+C both arrived as Ctrl+C, so Cmd+C in the
+# integrated terminal sent SIGINT. Route Cmd+C/V to Ctrl+Insert / Shift+Insert
+# (copy/paste in both editor and terminal, see ~/.config/zed/keymap.json); physical
+# Ctrl+C (-> Super+C -> Hyprland universal copy -> Ctrl+C) stays SIGINT, as on macOS.
+hmp_is_zed                      = matchProps(clas="^dev\\.zed\\.Zed(-Preview)?$")
+keymap("User Zed", {
+    C("RC-C"):                  C("C-Insert"),                  # Copy (not SIGINT in terminal)
+    C("RC-V"):                  C("Shift-Insert"),              # Paste
+}, when = lambda ctx:
+    cnfg.screen_has_focus and
+    hmp_is_zed(ctx)
+)

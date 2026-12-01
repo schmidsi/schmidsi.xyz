@@ -1,0 +1,18 @@
+// Cmd+C / Cmd+V arrive as Ctrl+Insert / Shift+Insert (Toshy "User Zed" keymap),
+// so Ctrl+C in the terminal stays SIGINT like on macOS.
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-insert": "editor::Copy",
+      "shift-insert": "editor::Paste"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-insert": "terminal::Copy",
+      "shift-insert": "terminal::Paste"
+    }
+  }
+]
