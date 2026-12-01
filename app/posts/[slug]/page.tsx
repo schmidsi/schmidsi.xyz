@@ -78,6 +78,14 @@ export default async function PostPage({ params }: Props) {
     }),
   );
   const { default: MDXContent } = await run(code, runtime);
+  // Posts and stories are read with fs, which Turbopack does not see. Loading
+  // them all as modules in dev (raw-loader in next.config.ts) makes it watch
+  // them, so an edit shows up at once, in the text and the ?cards column.
+  // A dynamic import(`../${slug}.mdx`) does not work: it cannot resolve them.
+  if (process.env.NODE_ENV === 'development') {
+    const files = (require as any).context('..', false, /\.(mdx|story\.md)$/);
+    files.keys().forEach(files);
+  }
   const slides = getStory(post.slug);
 
   return (

@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
   // the IPFS CID. Pin it so identical content produces an identical CID. Asset
   // chunks are content-hashed, so a constant id is safe across deploys.
   generateBuildId: () => 'ses-box',
+  // Posts and stories as plain text modules, only so Turbopack watches them
+  // in dev (see app/posts/[slug]/page.tsx)
+  turbopack: {
+    rules: {
+      '*.{mdx,story.md}': {
+        loaders: ['./scripts/raw-loader.cjs'],
+        as: '*.js',
+      },
+    },
+  },
 };
 
 export default nextConfig;
