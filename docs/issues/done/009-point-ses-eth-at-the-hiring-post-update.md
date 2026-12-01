@@ -1,6 +1,6 @@
 # Issue 009: Point ses.eth at the Pinned Update of the Hiring Post
 
-**Status:** ENS done, sharing the post is left
+**Status:** Done, 2026-12-01. Shared on X, LinkedIn, Substack, Bluesky, Farcaster and Instagram. The engage links are in `bafybeiethui6hji52gvtlyjeulgo7juqllff46xpc5rlo7gjmgoepvq5vm`, Simon sets the contenthash by hand. Filecoin: issue 011
 **Created:** 2026-12-01
 
 Hand-over note. The edits to "Do Not Outsource Hiring To AI" and its story
