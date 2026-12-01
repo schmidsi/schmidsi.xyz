@@ -7,7 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { getPost, getAllPostSlugs, formatDate } from '@/lib/posts';
-import { ogImage } from '@/lib/pictures';
+import { OG_SIZE, SLIDE_SIZE, ogImage } from '@/lib/pictures';
 import { alternates } from '@/lib/site';
 import { getStory } from '@/lib/story';
 import { compile, run } from '@mdx-js/mdx';
@@ -20,9 +20,6 @@ function PostLink(props: React.ComponentProps<'a'>) {
   const external = /^https?:\/\//.test(props.href ?? '');
   return external ? <ExternalLink {...props} /> : <a {...props} />;
 }
-
-// Pictures beside the post with ?cards in dev, about phone size (as in /design/slides)
-const cardZoom = 0.36;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -114,28 +111,25 @@ export default async function PostPage({ params }: Props) {
       </main>
       {process.env.NODE_ENV === 'development' && (
         <Suspense>
-          <DevCards>
-            {post.image ? (
-              <img src={post.image} alt="" width={432} />
-            ) : (
-              <OgImage
-                title={post.title}
-                subtitle={post.description}
-                zoom={cardZoom}
-              />
-            )}
-            {/* One more than the story has slides: the closing slide */}
-            {slides &&
-              [...slides, null].map((_, i) => (
-                <StoryPicture
-                  key={i}
-                  post={post}
-                  slides={slides}
-                  page={i + 1}
-                  zoom={cardZoom}
-                />
-              ))}
-          </DevCards>
+          <DevCards
+            pictures={[
+              {
+                ...OG_SIZE,
+                picture: post.image ? (
+                  <img src={post.image} alt="" width={OG_SIZE.width} />
+                ) : (
+                  <OgImage title={post.title} subtitle={post.description} />
+                ),
+              },
+              // One more than the story has slides: the closing slide
+              ...(slides ? [...slides, null] : []).map((_, i) => ({
+                ...SLIDE_SIZE,
+                picture: (
+                  <StoryPicture post={post} slides={slides!} page={i + 1} />
+                ),
+              })),
+            ]}
+          />
         </Suspense>
       )}
     </div>
