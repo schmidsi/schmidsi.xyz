@@ -74,7 +74,7 @@ export function StoryEnd({
       <div className="t-slide-body" data-fit={titleZoom(title, 60)}>
         {title}
       </div>
-      <div className="t-slide-hook break-all">{url}</div>
+      <div className="t-slide-hook break-words">{url}</div>
     </Frame>
   );
 }
