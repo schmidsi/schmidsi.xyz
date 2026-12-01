@@ -6,8 +6,7 @@ set -euo pipefail
 #
 # The Filecoin funding key (testoor.eth) is pulled from 1Password at the moment
 # of use and lives only in this process's memory — never in .env or on disk.
-# Requires OP_SERVICE_ACCOUNT_TOKEN in the environment (see the
-# 1password-agent-secrets setup).
+# Read with the 1Password service account, see scripts/op.sh.
 #
 # ENS is NOT touched here. `pnpm run publish` runs this, then points ses.eth
 # at the printed CID.
@@ -23,14 +22,14 @@ if [ -z "${SITE_DIR:-}" ]; then
   bash scripts/check-pack.sh   # fail before touching secrets if files went missing
 fi
 
-key="$(op read 'op://Agents - Privileged/testoor.eth/private key' --no-newline)"
+key="$(sh scripts/op.sh read 'op://Agents - Privileged/testoor.eth/private key' --no-newline)"
 export OMNIPIN_FILECOIN_TOKEN="0x${key#0x}"   # normalize to a single 0x prefix
 unset key
 
 # Filebase: omnipin wants base64("<access key>:<secret>") and creates the
 # bucket if it does not exist yet.
-fb_key="$(op read 'op://Agents - Privileged/Filebase/username' --no-newline)"
-fb_secret="$(op read 'op://Agents - Privileged/Filebase/credential' --no-newline)"
+fb_key="$(sh scripts/op.sh read 'op://Agents - Privileged/Filebase/username' --no-newline)"
+fb_secret="$(sh scripts/op.sh read 'op://Agents - Privileged/Filebase/credential' --no-newline)"
 export OMNIPIN_FILEBASE_TOKEN="$(printf '%s:%s' "$fb_key" "$fb_secret" | base64 | tr -d '\n')"
 export OMNIPIN_FILEBASE_BUCKET_NAME=ses-eth
 unset fb_key fb_secret

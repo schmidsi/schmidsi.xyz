@@ -54,7 +54,9 @@ async function topup(amountArg?: string) {
     process.exit(1);
   }
 
-  const key = run('op', [
+  // Service account token from the keyring, see scripts/op.sh
+  const key = run('sh', [
+    'scripts/op.sh',
     'read',
     'op://Agents - Privileged/testoor.eth/private key',
     '--no-newline',
