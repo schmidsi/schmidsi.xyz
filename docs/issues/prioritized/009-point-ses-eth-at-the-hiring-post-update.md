@@ -10,11 +10,15 @@ hand on this machine.
 
 ## State
 
-- Pinned on Filebase and Filecoin, check-pack passed:
+- Pinned on Filebase only, check-pack passed:
   `bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu`
   (https://bafybeidywibzo5hxdi7azktrmyruzefr7nrq5c6wqp3jr5hl3i6wazqedu.ipfs.dweb.link)
 - Built from 0ced455 (also has the updated omarchy-on-a-mac skill), so this CID
   is the site as it is on main at the time of writing.
+- Filecoin refused the upload twice (`fetch failed`, `NGHTTP2_REFUSED_STREAM`),
+  although `pnpm run storage` reports the provider up. Retry with
+  `PROVIDERS=Filecoin pnpm run deploy`: the build is reproducible, so it pins
+  the same CID. Until then Filebase is the only copy.
 - `setContenthash` was never signed. The publish run was stopped while it
   waited for approval, so IndexNow was not pinged either.
 
