@@ -18,10 +18,24 @@ import { pictureJobs } from '../lib/pictures.ts';
 import { getStory } from '../lib/story.ts';
 
 const base = process.env.BASE_URL ?? 'http://localhost:3000';
+// On Linux, the first Chrome or Chromium on the PATH
 const chrome =
   process.env.CHROME ??
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  (process.platform === 'darwin'
+    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    : ['google-chrome-stable', 'google-chrome', 'chromium', 'chromium-browser']
+        .map((name) =>
+          process.env.PATH.split(':')
+            .map((dir) => path.join(dir, name))
+            .find((p) => fs.existsSync(p)),
+        )
+        .find(Boolean));
 const filter = process.argv[2] ?? '';
+
+if (!chrome) {
+  console.error('No Chrome or Chromium found. Set CHROME to its binary.');
+  process.exit(1);
+}
 
 try {
   await fetch(base);
