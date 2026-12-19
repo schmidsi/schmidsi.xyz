@@ -1,6 +1,19 @@
-# ses.box
+# siemanu.com
 
 Personal website and blog for ses.eth - a hackable Next.js playground embracing "Blogosphere 2.0".
+
+## Publishing
+
+Every push to `main` builds the static site, checks each sitemap page against
+its canonical link and deploys `out/` to the `siemanu` Worker. GitHub Actions
+uses the repository variable `CLOUDFLARE_ACCOUNT_ID` and secret
+`CLOUDFLARE_API_TOKEN`. To check locally without publishing, run
+`pnpm build && node scripts/check-canonical.ts && cf deploy out --dry-run`.
+
+The same export works on IPFS. Use `pnpm run deploy` to pin it or
+`pnpm run publish` to also update ses.eth with a wallet signature.
+The manual IPFS workflow requires separate storage credentials and never
+updates ENS. Keep the Bluesky verification file on the gateway.
 
 ## Quick Start
 

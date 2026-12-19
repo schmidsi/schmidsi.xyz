@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import type { ReactNode } from 'react';
 import { Canvas } from '@/components/Canvas';
 import { SLIDE_SIZE } from '@/lib/pictures';
@@ -98,7 +99,7 @@ export function StoryPicture({
   ) : (
     <StoryEnd
       title={post.title}
-      url={`siemanu.com/posts/${post.slug}`}
+      url={`${new URL(SITE_URL).hostname}/posts/${post.slug}`}
       zoom={zoom}
     />
   );

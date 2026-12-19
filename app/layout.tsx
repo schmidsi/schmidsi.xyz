@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import type { Metadata } from 'next';
 import { Figtree, Roboto_Mono } from 'next/font/google';
 import Link from 'next/link';
@@ -21,7 +22,7 @@ const image = ogImage('home');
 
 export const metadata: Metadata = {
   // Social cards need absolute image URLs, relative ones resolve against this
-  metadataBase: new URL('https://siemanu.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'Simon Emanuel',
   description: 'Personal website and blog - Blogosphere 2.0',
   robots: 'follow, index',
