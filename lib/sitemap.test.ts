@@ -6,8 +6,8 @@ const entries = sitemapEntries();
 const urls = entries.map((entry) => entry.url);
 
 test('sitemap lists home, speaking, a talk, a post and a skill', () => {
-  assert.ok(urls.includes('https://ses.eth.limo/'));
-  assert.ok(urls.includes('https://ses.eth.limo/speaking/'));
+  assert.ok(urls.includes('https://siemanu.com/'));
+  assert.ok(urls.includes('https://siemanu.com/speaking/'));
   assert.ok(urls.some((url) => /\/speaking\/[^/]+\/$/.test(url)));
   assert.ok(urls.some((url) => /\/posts\/[^/]+\/$/.test(url)));
   assert.ok(urls.some((url) => /\/skills\/[^/]+\/$/.test(url)));

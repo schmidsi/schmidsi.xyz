@@ -11,6 +11,6 @@ test('alternates sets a canonical path and keeps the RSS link', () => {
   });
 });
 
-test('canonical urls live on ses.eth.limo', () => {
-  assert.equal(SITE_URL, 'https://ses.eth.limo');
+test('canonical urls live on siemanu.com', () => {
+  assert.equal(SITE_URL, 'https://siemanu.com');
 });

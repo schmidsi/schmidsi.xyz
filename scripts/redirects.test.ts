@@ -8,7 +8,7 @@ import { redirectPage, writeRedirects } from './redirects.ts';
 test('redirectPage sends browsers and crawlers to the target', () => {
   const html = redirectPage('/skills/x/');
   assert.match(html, /<meta http-equiv="refresh" content="0; url=\/skills\/x\/">/);
-  assert.match(html, /<link rel="canonical" href="\/skills\/x\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/siemanu\.com\/skills\/x\/">/);
   assert.match(html, /<a href="\/skills\/x\/">/);
 });
 
