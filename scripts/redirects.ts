@@ -6,13 +6,14 @@
 // Usage: node scripts/redirects.ts   (after `next build`)
 import fs from 'fs';
 import path from 'path';
+import { SITE_URL } from '../lib/site.ts';
 
 export function redirectPage(to: string): string {
   return `<!doctype html>
 <meta charset="utf-8">
 <title>Moved</title>
 <meta http-equiv="refresh" content="0; url=${to}">
-<link rel="canonical" href="${to}">
+<link rel="canonical" href="${new URL(to, SITE_URL)}">
 <p>Moved to <a href="${to}">${to}</a>.</p>
 `;
 }

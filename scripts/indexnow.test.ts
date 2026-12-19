@@ -26,7 +26,7 @@ test('changedUrls submits everything when there was no sitemap before', () => {
 });
 
 test('the IndexNow key file is published at the site root', () => {
-  // Search engines fetch https://ses.eth.limo/<key>.txt to verify the ping
+  // Search engines fetch https://siemanu.com/<key>.txt to verify the ping
   assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/);
   assert.equal(
     fs.readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8').trim(),

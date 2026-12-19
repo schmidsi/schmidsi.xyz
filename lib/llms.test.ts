@@ -9,9 +9,9 @@ test('llms.txt starts with the site name and a summary', () => {
 });
 
 test('llms.txt links posts, talks and skills with absolute urls', () => {
-  assert.match(text, /## Posts\n\n- \[.+\]\(https:\/\/ses\.eth\.limo\/posts\/.+\/\)/);
-  assert.match(text, /## Talks\n\n- \[.+\]\(https:\/\/ses\.eth\.limo\/speaking\/.+\/\)/);
-  assert.match(text, /## Skills\n\n- \[.+\]\(https:\/\/ses\.eth\.limo\/skills\/.+\/\)/);
+  assert.match(text, /## Posts\n\n- \[.+\]\(https:\/\/siemanu\.com\/posts\/.+\/\)/);
+  assert.match(text, /## Talks\n\n- \[.+\]\(https:\/\/siemanu\.com\/speaking\/.+\/\)/);
+  assert.match(text, /## Skills\n\n- \[.+\]\(https:\/\/siemanu\.com\/skills\/.+\/\)/);
 });
 
 test('llms.txt leaves out reposts', () => {

@@ -21,7 +21,7 @@ const image = ogImage('home');
 
 export const metadata: Metadata = {
   // Social cards need absolute image URLs, relative ones resolve against this
-  metadataBase: new URL('https://ses.eth.limo'),
+  metadataBase: new URL('https://siemanu.com'),
   title: 'Simon Emanuel',
   description: 'Personal website and blog - Blogosphere 2.0',
   robots: 'follow, index',

@@ -98,7 +98,7 @@ export function StoryPicture({
   ) : (
     <StoryEnd
       title={post.title}
-      url={`ses.eth.limo/posts/${post.slug}`}
+      url={`siemanu.com/posts/${post.slug}`}
       zoom={zoom}
     />
   );
