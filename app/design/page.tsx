@@ -34,6 +34,10 @@ export default function DesignPage() {
     <div>
       <p className="t-meta">
         Design: components and text styles ·{' '}
+        <Link href="/design/brand/" className="underline">
+          Brand manual
+        </Link>{' '}
+        ·{' '}
         <Link href="/design/og/" className="underline">
           OG images
         </Link>{' '}

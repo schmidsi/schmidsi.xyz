@@ -63,6 +63,10 @@ export default function RootLayout({
               Home
             </Link>
             {' · '}
+            <Link href="/design/brand/" className="hover:underline">
+              Brand manual
+            </Link>
+            {' · '}
             <a href="/rss.xml" className="hover:underline">
               RSS
             </a>
